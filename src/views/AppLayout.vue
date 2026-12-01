@@ -78,6 +78,7 @@ const menuItems = computed<MenuItem[]>(() => [
         { index: '/hot-keywords', label: '搜索热词', icon: 'contact' },
         { index: '/shop', label: '店铺信息', icon: 'contact' },
         { index: '/accounts', label: '账号管理', icon: 'account' },
+        { index: '/members', label: '会员管理', icon: 'account' },
       ] as MenuItem[])
     : []),
 ])

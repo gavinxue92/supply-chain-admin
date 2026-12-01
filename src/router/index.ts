@@ -10,6 +10,7 @@ import ContactView from '../views/ContactView.vue'
 import HotKeywordView from '../views/HotKeywordView.vue'
 import ShopView from '../views/ShopView.vue'
 import AccountView from '../views/AccountView.vue'
+import MemberView from '../views/MemberView.vue'
 import PlaceholderView from '../views/PlaceholderView.vue'
 
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
@@ -30,6 +31,7 @@ export function createAppRouter(history: RouterHistory = createWebHistory()) {
           { path: 'hot-keywords', name: 'hot-keywords', component: HotKeywordView, meta: { title: '搜索热词', roles: ['ADMIN'] } },
           { path: 'shop', name: 'shop', component: ShopView, meta: { title: '店铺信息', roles: ['ADMIN'] } },
           { path: 'accounts', name: 'accounts', component: AccountView, meta: { title: '账号管理', roles: ['ADMIN'] } },
+          { path: 'members', name: 'members', component: MemberView, meta: { title: '会员管理', roles: ['ADMIN'] } },
         ],
       },
     ],
