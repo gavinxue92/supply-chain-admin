@@ -414,7 +414,17 @@ onMounted(() => {
     <template #header>
       <div class="product-header">
         <span>产品管理</span>
-        <el-button type="primary" @click="openCreateDialog">新建产品草稿</el-button>
+        <div class="head-actions">
+          <span class="head-count">
+            <strong>{{ filteredProducts.length }}</strong>
+            <span class="head-count-total">/ {{ products.length }}</span>
+            <span class="head-count-label">条记录</span>
+          </span>
+          <el-button type="primary" @click="openCreateDialog">
+            <svg class="app-icon" aria-hidden="true"><use href="#i-plus" /></svg>
+            新建产品草稿
+          </el-button>
+        </div>
       </div>
     </template>
 
@@ -473,7 +483,11 @@ onMounted(() => {
         placeholder="搜索产品名称或关键词"
         clearable
         class="product-filter-search"
-      />
+      >
+        <template #prefix>
+          <svg class="app-icon" aria-hidden="true"><use href="#i-search" /></svg>
+        </template>
+      </el-input>
       <el-select
         :model-value="rootCategoryId"
         placeholder="全部分类"
@@ -528,7 +542,7 @@ onMounted(() => {
             <strong>{{ row.name || '未命名产品' }}</strong>
             <span class="card-sub">#{{ row.id }} · {{ categoryPath(row.categoryId) }}</span>
           </div>
-          <el-tag class="card-status">{{ statusLabel(row.status) }}</el-tag>
+          <el-tag class="card-status" :type="row.status === 'PUBLISHED' ? 'success' : 'info'">{{ statusLabel(row.status) }}</el-tag>
         </div>
 
         <div class="card-contact">
@@ -635,8 +649,8 @@ onMounted(() => {
       <template #empty>
         <el-empty :description="hasFilters ? '没有符合条件的产品' : '暂无产品'" />
       </template>
-      <el-table-column prop="id" label="产品编号" width="100" />
-      <el-table-column label="缩略图" width="90">
+      <el-table-column prop="id" label="产品编号" width="88" class-name="cell-id" />
+      <el-table-column label="缩略图" width="84">
         <template #default="{ row }">
           <el-image
             v-if="row.mainImageMediaId"
@@ -650,13 +664,13 @@ onMounted(() => {
           <span v-else class="product-thumbnail-placeholder">无主图</span>
         </template>
       </el-table-column>
-      <el-table-column label="产品名称" min-width="180">
+      <el-table-column label="产品名称" min-width="176">
         <template #default="{ row }">{{ row.name || '未命名产品' }}</template>
       </el-table-column>
-      <el-table-column label="分类" min-width="140">
+      <el-table-column label="分类" min-width="180">
         <template #default="{ row }">{{ categoryPath(row.categoryId) }}</template>
       </el-table-column>
-      <el-table-column label="客服" min-width="240">
+      <el-table-column label="客服" min-width="150">
         <template #default="{ row }">
           <template v-if="contactEditingId === row.id">
             <el-select
@@ -703,12 +717,12 @@ onMounted(() => {
           </el-button>
         </template>
       </el-table-column>
-      <el-table-column label="状态" width="140">
+      <el-table-column label="状态" width="104">
         <template #default="{ row }">
-          <el-tag>{{ statusLabel(row.status) }}</el-tag>
+          <el-tag :type="row.status === 'PUBLISHED' ? 'success' : 'info'">{{ statusLabel(row.status) }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" min-width="400" fixed="right">
+      <el-table-column label="操作" width="208" fixed="right">
         <template #default="{ row }">
           <el-button
             v-if="row.status !== 'ARCHIVED'"
@@ -765,7 +779,7 @@ onMounted(() => {
 
   <el-dialog
     v-model="dialogVisible"
-    width="min(1080px, calc(100vw - 32px))"
+    width="min(1080px, calc(100% - 32px))"
     destroy-on-close
     class="product-dialog"
     align-center
@@ -802,231 +816,173 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.product-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+.product-filter-search { max-width: 320px; }
+.product-filter-select { width: 180px; }
+.product-filter-search :deep(.el-input__prefix) { color: var(--color-muted); }
 
-.dialog-brand-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
+/* thumbnails: a photo in a paper mount */
+.product-thumbnail,
+.card-thumb {
+  border-radius: var(--radius-input);
+  box-shadow: 0 0 0 1px var(--color-rule), 0 6px 12px -10px var(--cast-tint);
+  transition: transform var(--dur-short) var(--ease-spring), box-shadow var(--dur-short) var(--ease-out);
 }
-
-.dialog-brand-icon {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--el-color-primary);
-  color: #ffffff;
-}
-
-.dialog-brand-icon svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.dialog-brand-text {
-  display: grid;
-  gap: 3px;
-}
-
-.dialog-brand-text strong {
-  color: var(--app-text);
-  font-size: 17px;
-}
-
-.dialog-brand-text small {
-  color: var(--app-text-muted);
-  font-size: 12px;
-}
-
-.dialog-close {
-  margin-left: auto;
-  border: 0;
-  background: transparent;
-  color: var(--app-text-muted);
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.dialog-close:hover {
-  color: var(--app-text);
-}
-
-.product-alert {
-  margin-bottom: 16px;
-}
-
-.product-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.product-filter-search {
-  max-width: 320px;
-}
-
-.product-filter-select {
-  width: 180px;
-}
-
-.product-thumbnail {
-  width: 56px;
-  height: 56px;
-  border-radius: 4px;
-  cursor: zoom-in;
-}
-
+.product-thumbnail { width: 56px; height: 56px; cursor: zoom-in; }
+.product-thumbnail-placeholder { width: 56px; height: 36px; }
+.product-thumbnail:hover,
+.card-thumb:hover { transform: scale(1.06); box-shadow: 0 0 0 1px var(--color-rule), 0 12px 20px -12px var(--cast-tint); }
 .product-thumbnail-placeholder {
-  color: var(--el-text-color-placeholder);
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 40px;
+  border-radius: var(--radius-input);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 4px, color-mix(in oklab, var(--color-rule) 55%, transparent) 4px 5px),
+    var(--color-paper-2);
+  color: var(--color-muted);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
 }
 
-.product-contact-select {
-  width: 100%;
-}
+.product-contact-select { width: 100%; }
+.product-contact-actions { display: flex; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.product-contact-error { color: var(--color-error); font-size: var(--text-xs); line-height: 1.4; }
 
-.product-contact-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.product-contact-error {
-  color: var(--el-color-danger);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-/* ---------- 手机端卡片列表 ----------
- * el-table 在 390px 宽度下必然横向滚动（操作列 min-width 400），
- * 所以窄屏整块换成卡片，数据源与操作函数跟表格完全一致。
- */
-.product-cards {
-  display: grid;
-  gap: 12px;
-}
+/* ---------- phone: each record is a label in a tray ---------- */
+.product-cards { display: grid; gap: var(--space-sm); }
 
 .product-card {
+  position: relative;
   display: grid;
-  gap: 10px;
-  padding: 14px;
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  background: var(--app-surface);
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  padding-left: var(--space-lg);
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
 }
+.product-card:active { transform: scale(0.995); }
 
-.card-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.card-thumb {
-  width: 64px;
-  height: 64px;
-  flex: none;
-  border-radius: 8px;
-}
-
+.card-head { display: flex; align-items: center; gap: var(--space-sm); }
+.card-thumb { width: 64px; height: 64px; flex: none; }
 .card-thumb.is-empty {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 8px;
-  background: var(--app-surface-soft);
-  color: var(--app-text-muted);
-  font-size: 11px;
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  box-shadow: 0 0 0 1px var(--color-rule);
 }
-
-.card-title {
-  display: grid;
-  gap: 4px;
-  flex: 1;
-  min-width: 0;
-}
-
+.card-title { display: grid; gap: 2px; flex: 1; min-width: 0; }
 .card-title strong {
   overflow: hidden;
-  color: var(--app-text);
-  font-size: 14px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .card-sub {
   overflow: hidden;
-  color: var(--app-text-muted);
-  font-size: 12px;
+  color: var(--color-muted);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.card-status {
-  flex: none;
-}
+.card-status { flex: none; }
 
 .card-contact {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--app-border);
+  gap: var(--space-xs);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) dashed var(--color-rule);
 }
-
 .card-label {
   flex: none;
-  color: var(--app-text-muted);
-  font-size: 12px;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
 }
-
-.card-contact .product-contact-select {
-  flex: 1;
-  min-width: 160px;
-  width: auto;
-}
-
+.card-contact .product-contact-select { flex: 1; min-width: 160px; width: auto; }
 .card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--app-border);
+  gap: var(--space-2xs);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) dashed var(--color-rule);
 }
 
-/* 移动端覆盖必须放在所有基础规则之后，否则同优先级下会被上面的定宽规则盖回去 */
+/* the create dialog head: a label with a seal */
+.dialog-brand-header { display: flex; align-items: center; gap: var(--space-sm); width: 100%; }
+.dialog-brand-icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-input);
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  box-shadow: var(--cast-stock);
+}
+.dialog-brand-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dialog-brand-text { display: grid; gap: 1px; }
+.dialog-brand-text strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+}
+.dialog-brand-text small {
+  color: var(--color-muted);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+}
+.dialog-close {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.dialog-close:hover { background: var(--color-paper-2); color: var(--color-ink); }
+
 @media (max-width: 720px) {
-  .dialog-brand-text small {
-    display: none;
-  }
-
-  .product-header {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
+  .dialog-brand-text small { display: none; }
+  .product-header { flex-direction: column; align-items: flex-start; }
+  .head-actions { width: 100%; justify-content: space-between; }
   .product-filter-search,
-  .product-filter-select {
-    max-width: none;
-    width: 100%;
-  }
+  .product-filter-select { max-width: none; width: 100%; }
 }
-
 </style>
 
 <style>
@@ -1038,7 +994,7 @@ onMounted(() => {
 .product-dialog .el-dialog__body {
   max-height: calc(100vh - 170px);
   overflow: auto;
-  padding-top: 8px;
+  padding-top: var(--space-xs);
 }
 
 @media (max-width: 720px) {

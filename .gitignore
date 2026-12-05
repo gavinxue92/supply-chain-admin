@@ -4,3 +4,6 @@ dist/
 *.log
 # 移动端布局自检截图（本地临时产物）
 .mobile-check/
+# Hallmark 设计工作区：截图、对比页、设计日志、探测脚本
+# 只在本地评审用，不参与 npm run build，也不随部署上传
+.hallmark/

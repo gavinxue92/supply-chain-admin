@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '../stores/auth'
@@ -8,6 +8,18 @@ const router = useRouter()
 const auth = useAuthStore()
 const loading = ref(false)
 const form = reactive({ username: '', password: '' })
+
+const today = new Date()
+const docketDate = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(
+  today.getDate(),
+).padStart(2, '0')}`
+
+const docketRows = computed(() => [
+  { label: '产品台账', value: '主图 / 规格 / 上下架' },
+  { label: '分类层级', value: '一级 / 二级 / 排序' },
+  { label: '客服配置', value: '二维码 / 联系方式' },
+  { label: '账号与会员', value: '角色 / 状态 / 等级' },
+])
 
 async function submit() {
   if (!form.username || !form.password) {
@@ -37,104 +49,77 @@ function openHelp() {
 <template>
   <div class="login-page">
     <header class="login-header">
-      <div class="brand-title">食材供应链管理平台</div>
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="app-icon"><use href="#i-leaf" /></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">食材供应链管理平台</span>
+          <span class="brand-mono">supply chain / 2026</span>
+        </span>
+      </div>
       <nav class="header-actions">
         <button type="button" class="header-link" @click="openHelp">帮助中心</button>
       </nav>
     </header>
 
     <main class="login-main">
-      <section class="login-showcase" aria-label="平台质量管理能力">
-        <svg
-          class="showcase-art"
-          viewBox="0 0 620 560"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="质格质量管理示意图"
-        >
-          <defs>
-            <linearGradient id="shieldOuter" x1="180" y1="120" x2="430" y2="470" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#2FB89C" />
-              <stop offset="1" stop-color="#0B6F78" />
-            </linearGradient>
-            <linearGradient id="shieldInner" x1="230" y1="170" x2="380" y2="440" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#46CCAA" />
-              <stop offset="1" stop-color="#118C7C" />
-            </linearGradient>
-            <filter id="artShadow" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#052B5B" flood-opacity="0.32" />
-            </filter>
-          </defs>
+      <section class="login-showcase" aria-label="平台覆盖的台账">
+        <div class="showcase-head">
+          <h2 class="showcase-title">把每一笔进出，<br />签在同一张纸上。</h2>
+          <p class="showcase-lead">
+            四条业务线共用一张台账。改动落在纸面上，写清谁改的、什么时候改的。
+          </p>
+        </div>
 
-          <path d="M0 70 L320 0 L520 130 L520 430 L320 560 L0 490 Z" fill="#FFFFFF" opacity="0.04" />
-          <path d="M30 120 L300 30 L470 150 L470 410 L300 520 L30 455 Z" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2" />
-          <path d="M60 175 L300 75 L440 180 L440 380 L300 480 L60 405 Z" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2" />
+        <div class="desk-set" aria-hidden="true">
+          <div class="envelope">
+            <span class="envelope-window">
+              <span class="envelope-to">供应链运营管理端</span>
+              <span class="envelope-note">仅限授权账号</span>
+            </span>
+            <svg class="envelope-flap" viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
+              <path d="M0 2 L200 92 L400 2" stroke="var(--color-rule)" stroke-width="1.5" />
+            </svg>
+          </div>
 
-          <path d="M300 70 L470 140 V300 C470 400 390 470 300 510 C210 470 130 400 130 300 V140 Z" fill="#1B5B92" opacity="0.4" />
-          <path d="M300 100 L452 165 V300 C452 385 382 450 300 485 C218 450 148 385 148 300 V165 Z" fill="#2F87AB" opacity="0.4" />
+          <article class="docket">
+            <header class="docket-head">
+              <span class="docket-title">产品入库单</span>
+              <span class="docket-no">SC · {{ docketDate }}</span>
+            </header>
+            <ul class="docket-rows">
+              <li v-for="row in docketRows" :key="row.label">
+                <span class="docket-key">{{ row.label }}</span>
+                <span class="docket-value">{{ row.value }}</span>
+              </li>
+            </ul>
+            <footer class="docket-foot">
+              <span class="docket-sign">经办 <b>admin</b></span>
+              <span class="docket-sign">复核 <b>待签</b></span>
+            </footer>
+            <span class="pressed-mark docket-press">
+              已核
+              <span class="pressed-sub">08:00</span>
+            </span>
+          </article>
 
-          <path
-            d="M300 128 L440 188 V300 C440 380 375 445 300 480 C225 445 160 380 160 300 V188 Z"
-            fill="url(#shieldOuter)"
-            filter="url(#artShadow)"
-          />
-          <path
-            d="M300 165 L408 213 V300 C408 365 355 420 300 450 C245 420 192 365 192 300 V213 Z"
-            fill="url(#shieldInner)"
-            stroke="#C8F7E8"
-            stroke-opacity="0.55"
-            stroke-width="2"
-          />
-          <text x="300" y="296" text-anchor="middle" dominant-baseline="middle" font-size="64" font-weight="700" fill="#F4FFFB" letter-spacing="6">质格</text>
-          <path d="M256 330 H344" stroke="#D8FFF2" stroke-opacity="0.7" stroke-width="2" />
-
-          <g filter="url(#artShadow)">
-            <path d="M100 170 L132 154 L164 170 V205 C164 232 132 250 132 250 C132 250 100 232 100 205 Z" fill="#F1FFFB" />
-            <text x="132" y="204" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="600" fill="#0F7D72">质检</text>
-            <path d="M104 208 C94 190 96 172 108 160" stroke="#CBF4E7" stroke-width="3" stroke-linecap="round" />
-            <path d="M160 208 C170 190 168 172 156 160" stroke="#CBF4E7" stroke-width="3" stroke-linecap="round" />
-          </g>
-
-          <g filter="url(#artShadow)">
-            <circle cx="478" cy="228" r="42" fill="#EEFBF8" />
-            <circle cx="478" cy="228" r="33" stroke="#2FA98D" stroke-width="2" />
-            <text x="478" y="218" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#0F7D72">质检</text>
-            <text x="478" y="238" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#0F7D72">合格</text>
-          </g>
-
-          <g filter="url(#artShadow)">
-            <rect x="62" y="292" width="152" height="150" rx="10" fill="#F7FCFC" />
-            <rect x="88" y="278" width="100" height="24" rx="6" fill="#178F84" />
-            <text x="138" y="290" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="600" fill="#FFFFFF">供应商档案</text>
-            <rect x="84" y="326" width="108" height="7" rx="3.5" fill="#C8DDDD" />
-            <rect x="84" y="348" width="86" height="7" rx="3.5" fill="#D6E6E6" />
-            <rect x="84" y="370" width="100" height="7" rx="3.5" fill="#C8DDDD" />
-            <rect x="84" y="392" width="68" height="7" rx="3.5" fill="#D6E6E6" />
-          </g>
-
-          <polyline points="130,476 235,476 360,438 408,392 474,346" stroke="#C9F6E8" stroke-width="2" fill="none" opacity="0.9" />
-          <circle cx="130" cy="476" r="5" fill="#EFFFFA" stroke="#3CB99B" stroke-width="2" />
-          <circle cx="235" cy="476" r="5" fill="#EFFFFA" stroke="#3CB99B" stroke-width="2" />
-          <circle cx="360" cy="438" r="5" fill="#EFFFFA" stroke="#3CB99B" stroke-width="2" />
-          <circle cx="408" cy="392" r="5" fill="#EFFFFA" stroke="#3CB99B" stroke-width="2" />
-          <circle cx="474" cy="346" r="5" fill="#EFFFFA" stroke="#3CB99B" stroke-width="2" />
-
-          <g filter="url(#artShadow)">
-            <rect x="370" y="368" width="132" height="40" rx="8" fill="#2F9D9B" opacity="0.92" />
-            <text x="436" y="388" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="600" fill="#F2FFFC">仓储批次</text>
-          </g>
-          <g filter="url(#artShadow)">
-            <rect x="332" y="452" width="132" height="40" rx="8" fill="#2F9D9B" opacity="0.92" />
-            <text x="398" y="472" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="600" fill="#F2FFFC">冷链批次</text>
-          </g>
-        </svg>
+          <div class="reply-card">
+            <span class="reply-line">密码由总部统一下发</span>
+            <span class="reply-mono">access · tier 2</span>
+          </div>
+        </div>
       </section>
 
       <section class="login-panel">
-        <div class="login-card">
+        <div class="login-sheet">
+          <div class="sheet-head">
+            <span class="sheet-code">acct / 登录</span>
+            <span class="sheet-rule" aria-hidden="true"></span>
+          </div>
+
           <h1 class="login-title">账号登录</h1>
-          <p class="login-subtitle">供应商管理 · 采购订单 · 库存质检 · 配送追踪</p>
+          <p class="login-subtitle visually-hidden">平台覆盖 {{ ['供应商管理', '采购订单', '库存质检', '配送追踪'].join(' · ') }} 四条业务线</p>
 
           <el-form class="login-form" @submit.prevent="submit">
             <el-form-item>
@@ -162,7 +147,10 @@ function openHelp() {
             </el-button>
           </el-form>
 
-          <p class="login-hint">首次登录请修改初始密码</p>
+          <div class="sheet-foot">
+            <p class="login-hint">首次登录请修改初始密码</p>
+            <span class="sheet-stub">supply chain · access</span>
+          </div>
         </div>
       </section>
     </main>
@@ -171,171 +159,379 @@ function openHelp() {
 
 <style scoped>
 .login-page {
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: #eef3f9;
+  background: transparent;
+  color: var(--color-ink);
 }
 
+/* ---- the letterhead: type on the desk, one rule under it ---- */
 .login-header {
-  height: 64px;
+  min-height: 84px;
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 40px;
-  background: #ffffff;
-  border-bottom: 1px solid #e8edf3;
+  gap: var(--space-md);
+  padding: 0 var(--space-xl);
+  border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-rule) 70%, transparent);
 }
-
-.brand-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #173b63;
-  letter-spacing: 0.5px;
-}
-
-.header-actions {
-  display: flex;
+.brand-lockup { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.brand-mark {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 4px;
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  box-shadow: var(--cast-stock);
 }
-
+.brand-mark .app-icon { width: 17px; height: 17px; stroke-width: 1.5; }
+.brand-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.brand-mono {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.header-actions { display: flex; align-items: center; }
 .header-link {
+  min-height: var(--hit-target);
+  padding: 0 var(--space-xs);
   border: 0;
+  border-radius: var(--radius-input);
   background: transparent;
-  padding: 8px 4px;
-  color: #17817a;
-  font-size: 14px;
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
   cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out);
 }
+.header-link:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.22em; }
 
-.header-link:hover {
-  color: #0c5f5a;
-}
-
+/* ---- the desk: the story on the left, the login sheet on the right ---- */
 .login-main {
   flex: 1;
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  min-height: calc(100vh - 64px);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: var(--space-2xl);
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-xl) var(--space-2xl);
 }
 
 .login-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+.showcase-head { display: flex; flex-direction: column; gap: var(--space-md); }
+.showcase-title {
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-display-xl);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  color: var(--color-ink);
+  animation: set-down var(--dur-slow) var(--ease-spring) both;
+  animation-delay: 40ms;
+}
+.showcase-lead {
+  max-width: 36ch;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  animation: set-down var(--dur-slow) var(--ease-spring) both;
+  animation-delay: 120ms;
+}
+
+/* ---- the paperwork: a docket laid over an envelope and a reply card ---- */
+.desk-set {
   position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 5 / 3.75;
+  animation: fade-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: 180ms;
+}
+
+.envelope {
+  position: absolute;
+  left: 0;
+  bottom: 10%;
+  width: 72%;
+  height: 38%;
+  z-index: 1;
+  border-radius: 3px;
+  background-color: var(--color-paper-2);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transform: rotate(-2.4deg);
+}
+.envelope-window {
+  position: absolute;
+  left: 10%;
+  bottom: 22%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 58%;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--color-paper-3) 70%, var(--color-paper));
+  box-shadow: inset 0 0 0 1px oklch(var(--shade) / 0.16);
+}
+.envelope-to {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.envelope-note {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 62%;
+  opacity: 0.9;
+}
+
+.docket {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  z-index: 2;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  border-radius: 3px;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+  transform: rotate(1.1deg);
+}
+.docket-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-ink);
+}
+.docket-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.docket-no {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.docket-rows {
+  list-style: none;
+  margin: var(--space-2xs) 0 0;
+  padding: 0;
+}
+.docket-rows li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-xs) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule-soft);
+}
+.docket-key {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.docket-value {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.docket-foot {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) dashed var(--color-rule);
+}
+.docket-sign {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.docket-sign b { font-weight: 500; color: var(--color-ink-2); }
+/* the stamp lands on the docket, not off its edge */
+.docket-press {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  background: transparent;
+  font-size: var(--text-md);
+}
+
+.reply-card {
+  position: absolute;
+  left: 40%;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 2px;
+  background-color: var(--color-paper-3);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transform: rotate(2.6deg);
+}
+.reply-line {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.reply-mono {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ---- the login sheet: the one page you sign to get in ---- */
+.login-panel { display: flex; justify-content: flex-end; min-width: 0; }
+.login-sheet {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-xl);
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+  animation: set-down var(--dur-slow) var(--ease-spring) both;
+  animation-delay: 100ms;
+}
+.sheet-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 28% 24%, rgba(86, 190, 214, 0.32), transparent 52%),
-    linear-gradient(135deg, #0d3b74 0%, #0f5a91 55%, #0d6fa0 100%);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
 }
-
-.showcase-art {
-  position: relative;
-  width: min(88%, 620px);
-  max-height: 86%;
+.sheet-code {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
 }
-
-.login-panel {
-  display: grid;
-  place-items: center;
-  padding: 48px 32px;
-  background:
-    radial-gradient(circle at 78% 10%, rgba(255, 255, 255, 0.9), transparent 45%),
-    linear-gradient(180deg, #f7fbff 0%, #eaf1f8 100%);
+.sheet-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--color-rule);
 }
-
-.login-card {
-  width: min(420px, 100%);
-  padding: 48px 42px 36px;
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 24px 64px rgba(17, 62, 104, 0.12);
-}
-
 .login-title {
-  margin: 0 0 10px;
-  font-size: 28px;
-  font-weight: 700;
-  color: #1b2a3d;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-2xl);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  color: var(--color-ink);
 }
 
-.login-subtitle {
-  margin: 0 0 36px;
-  font-size: 13px;
-  color: #7c8899;
-  letter-spacing: 0.2px;
-}
-
-.login-form :deep(.el-form-item) {
-  margin-bottom: 20px;
-}
-
-.login-form :deep(.el-input__wrapper) {
-  height: 48px;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px #dfe6ef inset;
-  padding: 0 16px;
-}
-
-.login-form :deep(.el-input__wrapper.is-focus) {
-  box-shadow: 0 0 0 1px #169a86 inset;
-}
+.login-form { margin-top: var(--space-lg); }
+.login-form :deep(.el-form-item) { margin-bottom: var(--space-sm); }
+.login-form :deep(.el-input__wrapper) { min-height: 48px; padding: 0 var(--space-sm); }
+.login-form :deep(.el-input__inner) { font-size: var(--text-md); }
 
 .login-button {
   width: 100%;
   height: 48px;
-  margin-top: 8px;
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #10a181, #0b8a73);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 4px;
+  min-height: 48px;
+  margin-top: var(--space-xs);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-md);
 }
 
-.login-button:hover,
-.login-button:focus {
-  background: linear-gradient(90deg, #0d937a, #087c69);
+.sheet-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) dashed var(--color-rule);
 }
-
 .login-hint {
-  margin: 20px 0 0;
-  text-align: center;
-  font-size: 13px;
-  color: #17817a;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.sheet-stub {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
 }
 
-@media (max-width: 900px) {
-  .login-header {
-    padding: 0 20px;
-  }
-
-  .login-main {
-    grid-template-columns: 1fr;
-  }
-
-  .login-showcase {
-    min-height: 240px;
-  }
-
-  .showcase-art {
-    width: min(72%, 380px);
-  }
-
-  .login-panel {
-    padding: 32px 20px 48px;
-  }
+@media (max-width: 1080px) {
+  .login-main { grid-template-columns: 1fr; gap: var(--space-xl); padding-top: var(--space-lg); }
+  .login-showcase { gap: var(--space-lg); }
+  .desk-set { max-width: 520px; }
+  .login-panel { justify-content: flex-start; }
+  .login-sheet { max-width: 520px; }
 }
 
-@media (max-width: 480px) {
-  .login-card {
-    padding: 36px 24px 28px;
+@media (max-width: 640px) {
+  .login-header { min-height: 64px; padding: 0 var(--space-md); }
+  .brand-mono { display: none; }
+  .login-main { padding: var(--space-lg) var(--space-md) var(--space-xl); gap: var(--space-lg); }
+  .showcase-title { font-size: 2.1rem; }
+  /* on a phone only the docket comes along: it lies flat, in the flow */
+  .desk-set { aspect-ratio: auto; max-width: none; }
+  .envelope, .reply-card { display: none; }
+  .docket {
+    position: static;
+    width: 100%;
+    transform: none;
+    box-shadow: var(--edge-stock), var(--cast-stock);
   }
-
-  .login-title {
-    font-size: 24px;
-  }
+  .docket-press { position: static; margin-top: var(--space-sm); }
+  .login-sheet { padding: var(--space-lg); }
 }
 </style>

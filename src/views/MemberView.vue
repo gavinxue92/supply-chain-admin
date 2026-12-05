@@ -89,7 +89,12 @@ onMounted(load)
     <template #header>
       <div class="member-header">
         <span>会员管理</span>
-        <span class="member-total">共 {{ total }} 位会员</span>
+        <div class="head-actions">
+          <span class="head-count">
+            <strong>{{ total }}</strong>
+            <span class="head-count-label">位会员</span>
+          </span>
+        </div>
       </div>
     </template>
 
@@ -187,51 +192,55 @@ onMounted(load)
   justify-content: space-between;
 }
 
-.member-total {
-  color: var(--app-text-muted);
-  font-size: 13px;
-}
-
-.member-filter {
-  margin-bottom: 12px;
-}
-
-.member-alert {
-  margin-bottom: 12px;
-}
-
-.member-pagination {
-  margin-top: 16px;
-  justify-content: flex-end;
-}
-
-.member-cards {
-  display: grid;
-  gap: 10px;
-}
-
+/* phone: each member is a slip of cotton with its own ruled lines */
+.member-cards { display: grid; gap: var(--space-sm); }
 .member-card {
   display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  background: var(--app-surface);
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock);
 }
-
-.card-head {
+.member-card .card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule-soft);
+}
+.member-card .card-head strong {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.member-card .card-meta { color: var(--color-muted); font-size: var(--text-xs); }
+.member-card .card-actions { display: flex; justify-content: flex-end; margin-top: var(--space-2xs); }
+
+.category-tree-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  line-height: 1;
 }
 
-.card-meta {
-  color: var(--app-text-muted);
-  font-size: 12px;
+.contact-qr-preview,
+.card-qr {
+  border-radius: var(--radius-input);
+  box-shadow: 0 0 0 1px var(--color-rule);
 }
 
-.card-actions {
-  padding-top: 6px;
-  border-top: 1px dashed var(--app-border);
-}
 </style>

@@ -310,7 +310,7 @@ function submit() {
       <div class="draft-main">
         <section class="form-card">
           <header class="card-header">
-            <svg class="card-icon"><use href="#draft-icon-doc" /></svg>
+            <svg class="card-icon" aria-hidden="true"><use href="#draft-icon-doc" /></svg>
             <strong>基础信息</strong>
             <span class="required-tag">必填</span>
           </header>
@@ -365,9 +365,9 @@ function submit() {
 
         <section class="form-card">
           <header class="card-header">
-            <svg class="card-icon"><use href="#draft-icon-image" /></svg>
+            <svg class="card-icon" aria-hidden="true"><use href="#draft-icon-image" /></svg>
             <strong>图片素材</strong>
-            <span class="card-hint">支持 JPG/PNG，单张不超过 5MB</span>
+            <span class="card-hint">支持 jpg / png，单张不超过 5 mb</span>
           </header>
           <div class="image-grid">
             <MediaPicker v-model="mainImage" label="主图" />
@@ -390,7 +390,7 @@ function submit() {
 
         <section class="form-card">
           <header class="card-header">
-            <svg class="card-icon"><use href="#draft-icon-article" /></svg>
+            <svg class="card-icon" aria-hidden="true"><use href="#draft-icon-article" /></svg>
             <strong>产品详情</strong>
           </header>
           <ProductRichTextEditor
@@ -404,7 +404,7 @@ function submit() {
       <aside class="draft-side">
         <section class="form-card progress-card">
           <header class="card-header">
-            <svg class="card-icon"><use href="#draft-icon-progress" /></svg>
+            <svg class="card-icon" aria-hidden="true"><use href="#draft-icon-progress" /></svg>
             <strong>填写进度</strong>
             <span class="live-tag">实时</span>
           </header>
@@ -430,7 +430,7 @@ function submit() {
 
         <section class="form-card">
           <header class="card-header">
-            <svg class="card-icon"><use href="#draft-icon-settings" /></svg>
+            <svg class="card-icon" aria-hidden="true"><use href="#draft-icon-settings" /></svg>
             <strong>发布设置</strong>
           </header>
           <div class="field-label">关键词</div>
@@ -454,6 +454,7 @@ function submit() {
           </div>
           <div class="field-label spec-label">规格</div>
           <el-button class="add-spec-button" plain @click="addSpecification">
+            <svg class="app-icon" aria-hidden="true"><use href="#i-plus" /></svg>
             添加规格
           </el-button>
           <div class="specification-editor">
@@ -543,13 +544,13 @@ function submit() {
 
 .draft-form {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .draft-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-  gap: 16px;
+  gap: var(--space-md);
   align-items: start;
 }
 
@@ -559,30 +560,30 @@ function submit() {
   /* 显式 minmax(0,1fr)：默认的 auto 列会被子元素的 max-content 撑开，
      手机上表现为整块内容横向溢出、右侧被裁掉 */
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--space-md);
   min-width: 0;
 }
 
 .form-card {
-  padding: 18px;
+  padding: var(--space-lg);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--app-surface);
 }
 
 .card-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
   font-size: 14px;
   color: var(--app-text);
 }
 
 .required-tag,
 .live-tag {
-  padding: 2px 8px;
-  border-radius: 10px;
+  padding: var(--space-3xs) 8px;
+  border-radius: var(--radius-card);
   background: var(--app-brand-soft);
   color: var(--el-color-primary);
   font-size: 11px;
@@ -595,11 +596,11 @@ function submit() {
 .card-hint {
   margin-left: auto;
   color: var(--app-text-muted);
-  font-size: 12px;
+  font-size: var(--text-md);
 }
 
 .field-label {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-xs);
   color: var(--app-text);
   font-size: 13px;
 }
@@ -612,14 +613,14 @@ function submit() {
 .field-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 14px;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
 }
 
 .image-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-sm);
 }
 
 .category-select,
@@ -628,7 +629,9 @@ function submit() {
 }
 
 .progress-card {
-  background: linear-gradient(180deg, var(--app-brand-soft), var(--app-surface));
+  background: var(--color-paper-2);
+  border-color: var(--color-rule);
+  box-shadow: var(--press-groove);
 }
 
 .progress-summary {
@@ -644,29 +647,29 @@ function submit() {
 
 .progress-summary span {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-2xs);
   color: var(--app-text-muted);
   font-size: 12px;
 }
 
 .progress-track {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-card);
   background: var(--app-border);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--radius-card);
   background: var(--el-color-primary);
-  transition: width 0.2s ease;
+  transition: background-color var(--dur-micro) var(--ease-out);
 }
 
 .progress-list {
   display: grid;
-  gap: 10px;
-  margin: 16px 0 0;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
   padding: 0;
   list-style: none;
   font-size: 13px;
@@ -676,7 +679,7 @@ function submit() {
 .progress-list li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .progress-list li.is-done {
@@ -691,7 +694,7 @@ function submit() {
   border: 1px solid var(--app-border);
   border-radius: 50%;
   background: var(--app-surface);
-  color: #ffffff;
+  color: var(--color-paper);
   font-size: 12px;
 }
 
@@ -703,13 +706,13 @@ function submit() {
 .sort-label,
 .spec-label,
 .contact-label {
-  margin-top: 16px;
+  margin-top: var(--space-md);
 }
 
 .sort-stepper {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 .sort-stepper .el-input-number {
@@ -720,27 +723,21 @@ function submit() {
   width: 100%;
 }
 
-.add-spec-button::before {
-  content: '+';
-  margin-right: 6px;
-  font-weight: 700;
-}
-
 .specification-editor {
   display: grid;
-  gap: 10px;
-  margin-top: 10px;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
 }
 
 .specification-row {
   display: grid;
   grid-template-columns: minmax(100px, 1fr) minmax(110px, 130px) auto;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 .contact-service-help {
-  margin-top: 8px;
+  margin-top: var(--space-xs);
   color: var(--app-text-muted);
   font-size: 12px;
   line-height: 1.5;
@@ -754,14 +751,14 @@ function submit() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 4px;
+  gap: var(--space-sm);
+  padding-top: var(--space-2xs);
 }
 
 .draft-note {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs);
   color: var(--app-text-muted);
   font-size: 12px;
 }
@@ -769,7 +766,7 @@ function submit() {
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 @media (max-width: 960px) {
@@ -790,8 +787,8 @@ function submit() {
     z-index: 6;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: 10px 0 calc(10px + var(--app-safe-bottom, 0px));
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0 calc(var(--space-sm) + var(--app-safe-bottom, 0px));
     background: var(--app-surface);
     border-top: 1px solid var(--app-border);
   }
@@ -803,7 +800,7 @@ function submit() {
   .form-actions {
     display: grid;
     grid-template-columns: 1fr 1.4fr;
-    gap: 10px;
+    gap: var(--space-sm);
   }
 
   .form-actions .el-button {
@@ -823,7 +820,7 @@ function submit() {
   }
 
   .form-card {
-    padding: 14px;
+    padding: var(--space-md);
   }
 
   .sort-stepper .el-input-number {
@@ -835,4 +832,6 @@ function submit() {
     justify-self: end;
   }
 }
+@media (prefers-reduced-motion: reduce) { :host { transition-duration: 0.01ms; } }
+
 </style>

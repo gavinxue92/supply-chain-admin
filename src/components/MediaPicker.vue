@@ -186,7 +186,7 @@ async function handleFileSelection(event: Event) {
 <style scoped>
 .media-picker {
   display: grid;
-  gap: 8px;
+  gap: var(--space-xs);
   min-width: 0;
 }
 
@@ -218,10 +218,10 @@ async function handleFileSelection(event: Event) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
   border: 1px dashed var(--el-color-primary-light-5);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--app-surface-soft);
   color: var(--el-color-primary);
   font-size: 13px;
@@ -257,14 +257,14 @@ async function handleFileSelection(event: Event) {
 .media-preview-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-xs);
   width: 100%;
 }
 
 .media-preview-item {
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap: var(--space-2xs);
   min-width: 0;
 }
 
@@ -275,7 +275,7 @@ async function handleFileSelection(event: Event) {
 .media-preview {
   width: 64px;
   height: 64px;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
 }
 
 .media-confirmed {
@@ -286,7 +286,7 @@ async function handleFileSelection(event: Event) {
 .media-preview-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs);
   font-size: 11px;
 }
 
@@ -298,7 +298,7 @@ async function handleFileSelection(event: Event) {
 
 .upload-errors {
   display: grid;
-  gap: 6px;
+  gap: var(--space-xs);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -309,7 +309,7 @@ async function handleFileSelection(event: Event) {
 .upload-errors li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 /* 桌面端不显示，手机端才提示"可拍照" */
@@ -323,14 +323,14 @@ async function handleFileSelection(event: Event) {
   .media-upload-box {
     min-height: 112px;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--space-xs);
   }
 
   /* 已有图片时是横向排布的缩略图区，不要再竖排 */
   .media-upload-box.has-media {
     flex-direction: row;
     min-height: 0;
-    padding: 10px;
+    padding: var(--space-sm);
   }
 
   .media-tip {
@@ -343,11 +343,11 @@ async function handleFileSelection(event: Event) {
   }
 
   .media-preview-item {
-    gap: 6px;
+    gap: var(--space-xs);
   }
 
   .media-preview-actions {
-    gap: 10px;
+    gap: var(--space-sm);
     font-size: 12px;
   }
 
@@ -360,11 +360,13 @@ async function handleFileSelection(event: Event) {
 
   .upload-errors li {
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--space-xs);
   }
 
   .upload-errors .el-button {
     min-height: 40px;
   }
 }
+@media (prefers-reduced-motion: reduce) { :host { transition-duration: 0.01ms; } }
+
 </style>

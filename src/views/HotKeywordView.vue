@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import axios from 'axios'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import * as hotKeywordApi from '../api/hot-keyword'
 import type { HotKeywordApiResult, HotKeywordVO } from '../types/hot-keyword'
@@ -9,6 +9,7 @@ const MAX_KEYWORDS = 12
 const MAX_KEYWORD_LENGTH = 120
 
 const keywords = ref<string[]>([])
+const keywordTotal = computed(() => keywords.value.length)
 const loading = ref(false)
 const saving = ref(false)
 const loadError = ref('')
@@ -108,7 +109,16 @@ onMounted(loadAll)
       <template #header>
         <div class="hot-keyword-header">
           <span>搜索热词（管理员维护）</span>
-          <el-button :loading="loading" @click="loadAll">刷新</el-button>
+          <div class="head-actions">
+            <span class="head-count">
+              <strong>{{ keywordTotal }}</strong>
+              <span class="head-count-label">/ 12 个热词</span>
+            </span>
+            <el-button :loading="loading" @click="loadAll">
+              <svg class="app-icon" aria-hidden="true"><use href="#i-refresh" /></svg>
+              刷新
+            </el-button>
+          </div>
         </div>
       </template>
 
@@ -157,7 +167,7 @@ onMounted(loadAll)
           />
           <el-button type="danger" link @click="removeKeyword(index)">删除</el-button>
         </div>
-        <el-empty v-if="keywords.length === 0" description="尚未配置搜索热词" />
+        <el-empty v-if="keywords.length === 0 && !loadError" description="尚未配置搜索热词" />
       </div>
 
       <div class="hot-keyword-actions">
@@ -173,38 +183,50 @@ onMounted(loadAll)
 </template>
 
 <style scoped>
-.hot-keyword-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+.hot-keyword-alert { margin-bottom: var(--space-md); }
 
-.hot-keyword-alert {
-  margin-bottom: 16px;
-}
-
+/* each keyword is a ticket in the pad: an order column, a rule, the word */
 .hot-keyword-list {
   display: grid;
-  gap: 12px;
-  max-width: 720px;
+  max-width: 760px;
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
-
 .hot-keyword-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm);
+  padding: var(--space-2xs) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule-soft);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
+.hot-keyword-row:focus-within { background: var(--color-paper-2); }
 
 .hot-keyword-order {
-  width: 24px;
   flex: none;
-  color: var(--app-text-muted);
-  text-align: center;
+  width: 44px;
+  padding-left: var(--space-xs);
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  line-height: 1;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
+
+.hot-keyword-row :deep(.el-input__wrapper) {
+  min-height: 36px;
+  padding: 0 var(--space-xs);
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--color-field-edge);
+}
+.hot-keyword-row :deep(.el-input__wrapper.is-focus) {
+  box-shadow: inset 0 -2px 0 var(--color-accent-deep);
+}
+.hot-keyword-row :deep(.el-input__inner) { font-size: var(--text-md); }
 
 .hot-keyword-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 20px;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+  max-width: 760px;
 }
 </style>

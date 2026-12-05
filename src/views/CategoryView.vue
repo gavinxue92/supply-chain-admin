@@ -9,6 +9,7 @@ import type { ApiResult, CategoryRequest, CategoryVO } from '../types/category'
 const isMobile = useIsMobile()
 
 const categories = ref<CategoryVO[]>([])
+const categoryTotal = computed(() => categories.value.length)
 const loading = ref(false)
 const loadError = ref('')
 const operationError = ref('')
@@ -293,7 +294,16 @@ onMounted(loadCategories)
     <template #header>
       <div class="category-header">
         <span>分类管理</span>
-        <el-button type="primary" @click="openCreateDialog()">新增一级分类</el-button>
+        <div class="head-actions">
+          <span class="head-count">
+            <strong>{{ categoryTotal }}</strong>
+            <span class="head-count-label">个分类</span>
+          </span>
+          <el-button type="primary" @click="openCreateDialog()">
+          <svg class="app-icon" aria-hidden="true"><use href="#i-plus" /></svg>
+           新增一级分类
+          </el-button>
+        </div>
       </div>
     </template>
 
@@ -424,7 +434,7 @@ onMounted(loadCategories)
 
   <el-dialog
     v-model="dialogVisible"
-    width="min(820px, calc(100vw - 32px))"
+    width="min(820px, calc(100% - 32px))"
     destroy-on-close
     align-center
     class="category-dialog"
@@ -469,7 +479,7 @@ onMounted(loadCategories)
       <div class="category-grid">
         <section class="category-card">
           <header class="card-header">
-            <svg class="card-icon"><use href="#cat-icon-folder" /></svg>
+            <svg class="card-icon" aria-hidden="true"><use href="#cat-icon-folder" /></svg>
             <strong>分类信息</strong>
             <span class="level-tag">{{ form.parentId === null ? '一级目录' : '二级目录' }}</span>
           </header>
@@ -484,7 +494,7 @@ onMounted(loadCategories)
           <div v-if="editingCategoryId === null" class="level-readonly">
             <span>{{ levelLabel }}</span>
             <span class="level-lock">
-              <svg class="card-icon"><use href="#cat-icon-lock" /></svg>
+              <svg class="card-icon" aria-hidden="true"><use href="#cat-icon-lock" /></svg>
               创建后不可更改
             </span>
           </div>
@@ -520,7 +530,7 @@ onMounted(loadCategories)
         <aside class="category-side">
           <section class="category-card hierarchy-card">
             <header class="card-header">
-              <svg class="card-icon"><use href="#cat-icon-layers" /></svg>
+              <svg class="card-icon" aria-hidden="true"><use href="#cat-icon-layers" /></svg>
               <strong>分类层级</strong>
               <span class="level-count">共 3 级</span>
             </header>
@@ -540,7 +550,7 @@ onMounted(loadCategories)
 
           <section class="category-card">
             <header class="card-header">
-              <svg class="card-icon"><use href="#cat-icon-bulb" /></svg>
+              <svg class="card-icon" aria-hidden="true"><use href="#cat-icon-bulb" /></svg>
               <strong>命名建议</strong>
             </header>
             <ul class="suggestion-list">
@@ -580,7 +590,7 @@ onMounted(loadCategories)
 }
 
 .category-alert {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .field-help {
@@ -592,12 +602,12 @@ onMounted(loadCategories)
 .category-tree-indicator {
   display: inline-block;
   width: 16px;
-  margin-right: 4px;
+  margin-right: var(--space-2xs);
   font-weight: 700;
 }
 
 .category-child-name {
-  padding-left: 24px;
+  padding-left: var(--space-lg);
 }
 
 .icon-sprite {
@@ -610,7 +620,7 @@ onMounted(loadCategories)
 .category-dialog-header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm);
   width: 100%;
 }
 
@@ -620,9 +630,9 @@ onMounted(loadCategories)
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--el-color-primary);
-  color: #ffffff;
+  color: var(--color-paper);
 }
 
 .category-dialog-icon svg {
@@ -637,7 +647,7 @@ onMounted(loadCategories)
 
 .category-dialog-title {
   display: grid;
-  gap: 3px;
+  gap: var(--space-2xs);
 }
 
 .category-dialog-title strong {
@@ -666,33 +676,33 @@ onMounted(loadCategories)
 
 .category-form {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .category-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
-  gap: 16px;
+  gap: var(--space-md);
   align-items: start;
 }
 
 .category-side {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .category-card {
-  padding: 18px;
+  padding: var(--space-lg);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--app-surface);
 }
 
 .card-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
   font-size: 14px;
   color: var(--app-text);
 }
@@ -710,8 +720,8 @@ onMounted(loadCategories)
 
 .level-tag,
 .level-count {
-  padding: 2px 8px;
-  border-radius: 10px;
+  padding: var(--space-3xs) 8px;
+  border-radius: var(--radius-card);
   background: var(--app-brand-soft);
   color: var(--el-color-primary);
   font-size: 11px;
@@ -722,7 +732,7 @@ onMounted(loadCategories)
 }
 
 .field-label {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-xs);
   font-size: 13px;
   color: var(--app-text);
 }
@@ -734,17 +744,17 @@ onMounted(loadCategories)
 
 .level-label,
 .sort-label {
-  margin-top: 16px;
+  margin-top: var(--space-md);
 }
 
 .level-readonly {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-sm);
   min-height: 40px;
   padding: 0 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   background: var(--app-surface-soft);
   color: var(--app-text);
   font-size: 13px;
@@ -753,7 +763,7 @@ onMounted(loadCategories)
 .level-lock {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-xs);
   color: var(--app-text-muted);
   font-size: 12px;
 }
@@ -767,7 +777,7 @@ onMounted(loadCategories)
 .sort-stepper {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 .sort-stepper .el-input-number {
@@ -775,7 +785,7 @@ onMounted(loadCategories)
 }
 
 .sort-help {
-  margin-top: 6px;
+  margin-top: var(--space-xs);
 }
 
 .hierarchy-card {
@@ -784,7 +794,7 @@ onMounted(loadCategories)
 
 .hierarchy-list {
   display: grid;
-  gap: 12px;
+  gap: var(--space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -793,7 +803,7 @@ onMounted(loadCategories)
 .hierarchy-list li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-sm);
   color: var(--app-text-muted);
   font-size: 13px;
 }
@@ -808,7 +818,7 @@ onMounted(loadCategories)
   border-radius: 50%;
   background: var(--app-surface);
   font-size: 11px;
-  color: #ffffff;
+  color: var(--color-paper);
 }
 
 .hierarchy-list li.is-done .hierarchy-dot,
@@ -820,7 +830,7 @@ onMounted(loadCategories)
 .hierarchy-list li.is-current,
 .hierarchy-list li.is-done {
   color: var(--app-text);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .hierarchy-hint {
@@ -830,7 +840,7 @@ onMounted(loadCategories)
 }
 
 .hierarchy-note {
-  margin: 16px 0 0;
+  margin: var(--space-md) 0 0;
   color: var(--app-text-muted);
   font-size: 12px;
   line-height: 1.5;
@@ -838,9 +848,9 @@ onMounted(loadCategories)
 
 .suggestion-list {
   display: grid;
-  gap: 10px;
+  gap: var(--space-sm);
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--space-lg);
   color: var(--app-text-muted);
   font-size: 12px;
   line-height: 1.6;
@@ -858,13 +868,13 @@ onMounted(loadCategories)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-sm);
 }
 
 .footer-note {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs);
   color: var(--app-text-muted);
   font-size: 12px;
 }
@@ -872,34 +882,34 @@ onMounted(loadCategories)
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 /* ---------- 手机端卡片列表 ---------- */
 .category-cards {
   display: grid;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .category-card {
   display: grid;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--app-surface);
 }
 
 .category-card.is-child {
-  margin-left: 16px;
-  border-left: 3px solid var(--app-brand-soft);
+  margin-left: var(--space-md);
+  border-left: var(--rule-hair) solid var(--color-rule-soft);
 }
 
 .card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .card-name {
@@ -912,16 +922,16 @@ onMounted(loadCategories)
 
 .card-meta {
   display: flex;
-  gap: 12px;
+  gap: var(--space-sm);
   color: var(--app-text-muted);
   font-size: 12px;
 }
 
 .card-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  padding-top: 6px;
+  flex-wrap: nowrap;
+  gap: var(--space-3xs);
+  padding-top: var(--space-xs);
   border-top: 1px dashed var(--app-border);
 }
 
@@ -936,6 +946,100 @@ onMounted(loadCategories)
   }
 
 }
+@media (prefers-reduced-motion: reduce) { :host { transition-duration: 0.01ms; } }
+
+
+/* ---- Dose: a record is a paper label; the page is the tray ---- */
+.category-card {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-lg);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.account-mobile-card {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-xl);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.contact-mobile-card {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-lg);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.member-card {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-md);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.category-card::before,
+.account-mobile-card::before,
+.contact-mobile-card::before,
+.category-card:active,
+.account-mobile-card:active,
+.contact-mobile-card:active,
+.member-card:active { transform: scale(0.995); }
+
+.category-card.is-child { border-left: var(--rule-hair) dashed var(--color-rule); margin-left: var(--space-md); }
+.category-card.is-child::before { display: none; }
+
+.card-head { display: flex; align-items: center; gap: var(--space-xs); }
+.card-meta,
+.card-sub {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.card-actions {
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) dashed var(--color-rule);
+}
+
+
+.category-tree-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.contact-qr-preview,
+.card-qr {
+  border-radius: var(--radius-input);
+  box-shadow: 0 0 0 1px var(--color-rule);
+}
+
 </style>
 
 <style>
@@ -943,7 +1047,7 @@ onMounted(loadCategories)
 .category-dialog .el-dialog__body {
   max-height: calc(100vh - 180px);
   overflow: auto;
-  padding-top: 8px;
+  padding-top: var(--space-xs);
 }
 
 @media (max-width: 720px) {

@@ -113,7 +113,10 @@ onMounted(loadAll)
       <template #header>
         <div class="shop-header">
           <span>店铺信息（管理员维护）</span>
-          <el-button :loading="loading" @click="loadAll">刷新</el-button>
+          <el-button :loading="loading" @click="loadAll">
+            <svg class="app-icon" aria-hidden="true"><use href="#i-refresh" /></svg>
+            刷新
+          </el-button>
         </div>
       </template>
 
@@ -149,15 +152,38 @@ onMounted(loadAll)
 </template>
 
 <style scoped>
-.shop-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.shop-alert {
-  margin-bottom: 16px;
-}
+.shop-alert { margin-bottom: var(--space-md); }
+
+/* the storefront record: a label sheet, fields ruled between */
 .shop-form {
-  max-width: 640px;
+  max-width: 820px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.shop-form :deep(.el-form-item) {
+  margin-bottom: 0;
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule-soft);
+}
+.shop-form :deep(.el-form-item__label) {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  align-items: center;
+}
+.shop-form :deep(.el-form-item:last-child) {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.shop-form :deep(.el-form-item:last-child .el-form-item__content) { justify-content: flex-end; }
+.shop-form :deep(.el-input__wrapper) { background: transparent; border-radius: 0; padding-left: 0; box-shadow: inset 0 -1px 0 var(--color-field-edge); }
+.shop-form :deep(.el-input__wrapper:hover) { background: color-mix(in oklab, var(--color-paper-2) 70%, transparent); box-shadow: inset 0 -2px 0 var(--color-ink-2); }
+.shop-form :deep(.el-input__wrapper.is-focus) { background: color-mix(in oklab, var(--color-paper-2) 90%, transparent); box-shadow: inset 0 -2px 0 var(--color-accent-deep); }
+.shop-form :deep(.el-input__inner) { font-size: var(--text-md); }
+
+@media (max-width: 640px) {
+  .shop-form { max-width: none; }
+  .shop-form :deep(.el-form-item__label) { width: 88px !important; }
 }
 </style>

@@ -297,9 +297,19 @@ onMounted(loadAll)
       <template #header>
         <div class="contact-header">
           <span>客服联系人（管理员维护）</span>
-          <div class="contact-header-actions">
-            <el-button :loading="loading" @click="loadAll">刷新</el-button>
-            <el-button type="primary" @click="openCreateDialog">新建客服联系人</el-button>
+          <div class="head-actions">
+            <span class="head-count">
+              <strong>{{ services.length }}</strong>
+              <span class="head-count-label">位客服</span>
+            </span>
+            <el-button :loading="loading" @click="loadAll">
+              <svg class="app-icon" aria-hidden="true"><use href="#i-refresh" /></svg>
+              刷新
+            </el-button>
+            <el-button type="primary" @click="openCreateDialog">
+              <svg class="app-icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              新建客服联系人
+            </el-button>
           </div>
         </div>
       </template>
@@ -481,7 +491,7 @@ onMounted(loadAll)
 
     <el-dialog
       v-model="dialogVisible"
-      width="min(940px, calc(100vw - 32px))"
+      width="min(940px, calc(100% - 32px))"
       destroy-on-close
       align-center
       class="contact-dialog"
@@ -540,7 +550,7 @@ onMounted(loadAll)
           <div class="contact-main">
             <section class="contact-card">
               <header class="card-header">
-                <svg class="card-icon"><use href="#contact-icon-user" /></svg>
+                <svg class="card-icon" aria-hidden="true"><use href="#contact-icon-user" /></svg>
                 <strong>基本信息</strong>
                 <span class="manager-tag">管理员维护</span>
               </header>
@@ -568,7 +578,7 @@ onMounted(loadAll)
 
             <section class="contact-card">
               <header class="card-header">
-                <svg class="card-icon"><use href="#contact-icon-qr" /></svg>
+                <svg class="card-icon" aria-hidden="true"><use href="#contact-icon-qr" /></svg>
                 <strong>客服二维码</strong>
                 <span class="optional-tag">选填 {{ qrImages.length }} / 1</span>
               </header>
@@ -580,7 +590,7 @@ onMounted(loadAll)
           <aside class="contact-side">
             <section class="contact-card requirement-card">
               <header class="card-header">
-                <svg class="card-icon"><use href="#contact-icon-shield" /></svg>
+                <svg class="card-icon" aria-hidden="true"><use href="#contact-icon-shield" /></svg>
                 <strong>填写要求</strong>
                 <span class="optional-tag">至少一项</span>
               </header>
@@ -599,7 +609,7 @@ onMounted(loadAll)
 
             <section class="contact-card">
               <header class="card-header">
-                <svg class="card-icon"><use href="#contact-icon-eye" /></svg>
+                <svg class="card-icon" aria-hidden="true"><use href="#contact-icon-eye" /></svg>
                 <strong>生效说明</strong>
               </header>
               <p class="card-note">
@@ -634,7 +644,7 @@ onMounted(loadAll)
 
 <style scoped>
 .contact-card {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-lg);
 }
 
 .contact-header {
@@ -643,23 +653,18 @@ onMounted(loadAll)
   justify-content: space-between;
 }
 
-.contact-header-actions {
-  display: flex;
-  gap: 8px;
-}
-
 .contact-alert {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .contact-summary {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-lg);
 }
 
 .contact-qr-preview {
   width: 56px;
   height: 56px;
-  border-radius: 4px;
+  border-radius: var(--radius-card);
 }
 
 .contact-form {
@@ -680,7 +685,7 @@ onMounted(loadAll)
 .contact-dialog-header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm);
   width: 100%;
 }
 
@@ -690,9 +695,9 @@ onMounted(loadAll)
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--el-color-primary);
-  color: #ffffff;
+  color: var(--color-paper);
 }
 
 .contact-dialog-icon svg {
@@ -707,7 +712,7 @@ onMounted(loadAll)
 
 .contact-dialog-title {
   display: grid;
-  gap: 3px;
+  gap: var(--space-2xs);
 }
 
 .contact-dialog-title strong {
@@ -736,35 +741,34 @@ onMounted(loadAll)
 
 .contact-form {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-  gap: 16px;
+  gap: var(--space-md);
   align-items: start;
 }
 
 .contact-main,
 .contact-side {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
   min-width: 0;
 }
 
-.contact-card {
-  padding: 18px;
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  background: var(--app-surface);
+.contact-card + .contact-card {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) dashed var(--color-rule);
 }
 
 .card-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
   font-size: 14px;
   color: var(--app-text);
 }
@@ -782,8 +786,8 @@ onMounted(loadAll)
 
 .manager-tag,
 .optional-tag {
-  padding: 2px 8px;
-  border-radius: 10px;
+  padding: var(--space-3xs) 8px;
+  border-radius: var(--radius-card);
   background: var(--app-brand-soft);
   color: var(--el-color-primary);
   font-size: 11px;
@@ -794,7 +798,7 @@ onMounted(loadAll)
 }
 
 .field-label {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-xs);
   font-size: 13px;
   color: var(--app-text);
 }
@@ -807,12 +811,12 @@ onMounted(loadAll)
 .field-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 14px;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
 }
 
 .card-note {
-  margin: 12px 0 0;
+  margin: var(--space-sm) 0 0;
   color: var(--app-text-muted);
   font-size: 12px;
   line-height: 1.6;
@@ -824,7 +828,7 @@ onMounted(loadAll)
 
 .requirement-list {
   display: grid;
-  gap: 12px;
+  gap: var(--space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -835,7 +839,7 @@ onMounted(loadAll)
 .requirement-list li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .requirement-list li.is-done {
@@ -851,7 +855,7 @@ onMounted(loadAll)
   border: 1px solid var(--app-border);
   border-radius: 50%;
   background: var(--app-surface);
-  color: #ffffff;
+  color: var(--color-paper);
   font-size: 11px;
 }
 
@@ -864,13 +868,13 @@ onMounted(loadAll)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-sm);
 }
 
 .footer-note {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs);
   color: var(--app-text-muted);
   font-size: 12px;
 }
@@ -878,35 +882,35 @@ onMounted(loadAll)
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 /* ---------- 手机端卡片列表 ---------- */
 .contact-cards {
   display: grid;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .contact-mobile-card {
   display: grid;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--app-surface);
 }
 
 .card-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .card-qr {
   width: 52px;
   height: 52px;
   flex: none;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
 }
 
 .card-qr.is-empty {
@@ -920,7 +924,7 @@ onMounted(loadAll)
 .card-title {
   display: grid;
   flex: 1;
-  gap: 3px;
+  gap: var(--space-2xs);
   min-width: 0;
 }
 
@@ -939,14 +943,14 @@ onMounted(loadAll)
 
 .card-fields {
   display: grid;
-  gap: 6px;
+  gap: var(--space-xs);
   margin: 0;
   font-size: 13px;
 }
 
 .card-fields div {
   display: flex;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 .card-fields dt {
@@ -966,8 +970,8 @@ onMounted(loadAll)
 .card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
-  padding-top: 6px;
+  gap: var(--space-3xs);
+  padding-top: var(--space-xs);
   border-top: 1px dashed var(--app-border);
 }
 
@@ -986,22 +990,116 @@ onMounted(loadAll)
   /* 标题 + 两个按钮挤一行会把标题折成三行，手机上让操作按钮独占一行 */
   .contact-header {
     flex-wrap: wrap;
-    row-gap: 10px;
+    row-gap: var(--space-sm);
   }
 
   .contact-header > span {
     flex: 1 1 100%;
   }
 
-  .contact-header-actions {
+  .head-actions {
     width: 100%;
   }
 
-  .contact-header-actions .el-button {
+  .head-actions .el-button {
     flex: 1;
     margin-left: 0;
   }
 }
+@media (prefers-reduced-motion: reduce) { :host { transition-duration: 0.01ms; } }
+
+
+/* ---- Dose: a record is a paper label; the page is the tray ---- */
+.category-card {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-lg);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.account-mobile-card {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-xl);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.contact-mobile-card {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-lg);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.member-card {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-md);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.category-card::before,
+.account-mobile-card::before,
+.contact-mobile-card::before,
+.category-card:active,
+.account-mobile-card:active,
+.contact-mobile-card:active,
+.member-card:active { transform: scale(0.995); }
+
+.category-card.is-child { border-left: var(--rule-hair) dashed var(--color-rule); margin-left: var(--space-md); }
+.category-card.is-child::before { display: none; }
+
+.card-head { display: flex; align-items: center; gap: var(--space-xs); }
+.card-meta,
+.card-sub {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.card-actions {
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) dashed var(--color-rule);
+}
+
+
+.category-tree-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.contact-qr-preview,
+.card-qr {
+  border-radius: var(--radius-input);
+  box-shadow: 0 0 0 1px var(--color-rule);
+}
+
 </style>
 
 <style>
@@ -1012,7 +1110,7 @@ onMounted(loadAll)
 .contact-dialog .el-dialog__body {
   max-height: calc(100vh - 180px);
   overflow: auto;
-  padding-top: 8px;
+  padding-top: var(--space-xs);
 }
 
 /* 客服弹窗里已经有「客服二维码」标签，图片选择器自带的标题重复 */

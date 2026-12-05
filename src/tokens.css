@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+
+  /* ---- scale ---- */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem;
+  --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.8rem; --text-hero: 2.2rem;
+  --text-display-xl: clamp(2.2rem, 3.2vw, 3.05rem);
+  --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1.0625rem;
+
+  /* ---- motion: a sheet set down, a card lifted, a stamp pressed ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.22, 1.06, 0.36, 1);
+  --ease-press: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-mid: 320ms; --dur-long: 480ms; --dur-slow: 760ms;
+
+  --container: 1440px; --gutter: 24px; --gap-columns: 32px;
+  --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
+  --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* ---- Coral · daylight on a felt desk ---- */
+  --color-desk: oklch(93.2% 0.009 63);
+  --color-paper: oklch(98.8% 0.0045 80);       /* the cotton sheet */
+  --color-paper-2: oklch(96.2% 0.006 72);      /* a second grade of stock */
+  --color-paper-3: oklch(93.4% 0.008 66);      /* the well a card sits in */
+  --color-cotton: var(--color-paper);
+  --color-ink: oklch(21% 0.012 38);
+  --color-ink-2: oklch(29% 0.013 40);
+  --color-muted: oklch(44% 0.013 45);
+  --color-rule: oklch(86.5% 0.009 55);
+  --color-rule-soft: oklch(91.2% 0.007 55);
+  --color-field-edge: oklch(52% 0.013 45);
+  --color-accent: oklch(74% 0.125 30);         /* coral, the stock colour */
+  --color-accent-deep: oklch(47% 0.155 30);    /* coral ink, links and focus */
+  --color-accent-soft: oklch(94.5% 0.026 34);  /* a coral wash, never a fill */
+  --color-accent-2: oklch(54% 0.165 29);
+  --color-accent-ink: oklch(98.8% 0.0045 80);
+  --color-focus: oklch(50% 0.17 30);
+  --color-focus-on-dark: oklch(80% 0.12 32);
+  --color-error: oklch(43% 0.115 20);          /* dried-ink oxblood, never a second coral */
+  --color-success: oklch(44% 0.095 150);
+  --color-warning: oklch(49% 0.115 68);
+  --color-paid: oklch(47% 0.16 30);            /* the one settled state, pressed in */
+  --color-board: oklch(22% 0.011 40);          /* the one ink band */
+  --color-board-2: oklch(27% 0.012 40);
+  --color-board-type: oklch(96.5% 0.006 70);
+  --color-board-muted: oklch(74% 0.01 60);
+
+  /* ---- material: felt, cotton, letterpress ---- */
+  --shade: 32% 0.03 50; --lit: 100% 0.005 80; --deep: 7% 0.01 40;
+  --glint: oklch(var(--lit) / 0.9);
+  --cast-tint: oklch(var(--shade) / 0.3);
+  --edge-stock:
+    inset 0 1px 0 oklch(var(--lit) / 0.9),
+    inset 1px 0 0 oklch(var(--lit) / 0.7),
+    inset 0 -1px 0 oklch(var(--shade) / 0.07),
+    0 0 0 0.5px oklch(var(--shade) / 0.22),
+    0 1px 0 oklch(var(--shade) / 0.1);
+  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3);
+  --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.32);
+  --press-groove:
+    inset 1px 1.5px 2px oklch(var(--shade) / 0.16),
+    inset -1px -1px 0 oklch(var(--lit) / 0.9),
+    0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --tex-cotton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23c)' opacity='0.10'/%3E%3Crect width='360' height='360' filter='url(%23f)' opacity='0.16'/%3E%3Cg stroke='%23806a58' stroke-opacity='0.10' stroke-width='0.6'%3E%3Cpath d='M24 88h26M120 44h18M210 140h30M300 66h22M60 250h24M240 300h28M330 210h18M150 320h26M86 178h20'/%3E%3C/g%3E%3C/svg%3E");
+  --tex-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)' opacity='0.14'/%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.10'/%3E%3C/svg%3E");
+  --tex-board: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23b)' opacity='0.07'/%3E%3C/svg%3E");
+  --grain: var(--tex-cotton);
+  --grain-size: 360px 360px;
+
+  --font-display: "General Sans", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", "Sarasa Mono SC", "PingFang SC", ui-monospace, monospace;
+  --radius-card: 8px; --radius-input: 6px; --radius-pill: 999px; --radius-stock: 8px; --radius-phone: 14px;
+  --rule-hair: 1px; --rule-bar: 2px;
+
+  --shadow-card: var(--edge-stock), var(--cast-stock);
+  --shadow-lift: var(--edge-stock), var(--cast-stock-lift);
+  --shadow-tray: var(--press-groove);
+  --shadow-key: var(--edge-stock), var(--cast-stock);
+  --shadow-key-press: inset 0 1px 2px oklch(var(--shade) / 0.18), 0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --shadow-stamp: none;
+
+  --band-bg: var(--color-board);
+  --band-ink: var(--color-board-type);
+  --band-mono: var(--color-board-muted);
+  --tracking-display: -0.028em; --display-weight: 600;
+  --control-height: 44px; --hit-target: 44px;
+  --board-w: 244px;
+}
+
+html.dark {
+  color-scheme: dark;
+  /* ---- Coral · night on the same desk ---- */
+  --color-desk: oklch(14.5% 0.008 55);
+  --color-paper: oklch(24% 0.008 55);
+  --color-paper-2: oklch(28% 0.009 55);
+  --color-paper-3: oklch(32% 0.01 55);
+  --color-cotton: var(--color-paper);
+  --color-ink: oklch(94% 0.006 70);
+  --color-ink-2: oklch(85% 0.007 65);
+  --color-muted: oklch(76% 0.009 60);
+  --color-rule: oklch(37% 0.01 55);
+  --color-rule-soft: oklch(31% 0.009 55);
+  --color-field-edge: oklch(62% 0.011 55);
+  --color-accent: oklch(70% 0.13 32);
+  --color-accent-deep: oklch(76% 0.13 33);
+  --color-accent-soft: oklch(30% 0.05 32);
+  --color-accent-2: oklch(78% 0.12 33);
+  --color-accent-ink: oklch(16% 0.02 30);
+  --color-focus: oklch(76% 0.14 32);
+  --color-error: oklch(72% 0.125 20);
+  --color-success: oklch(74% 0.1 150);
+  --color-warning: oklch(78% 0.11 72);
+  --color-paid: oklch(74% 0.14 33);
+  --color-board: oklch(10% 0.006 55);
+  --color-board-2: oklch(18% 0.009 55);
+  --color-board-type: oklch(94% 0.006 70);
+  --color-board-muted: oklch(66% 0.01 60);
+
+  --glint: oklch(var(--lit) / 0.14);
+  --cast-tint: oklch(0% 0 0 / 0.36);
+  /* the same weaves, held back: grey noise laid over dark stock reads as a blotch,
+     so the night tiles carry roughly a third of the day's opacity */
+  --tex-cotton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23c)' opacity='0.035'/%3E%3Crect width='360' height='360' filter='url(%23f)' opacity='0.06'/%3E%3Cg stroke='%23806a58' stroke-opacity='0.07' stroke-width='0.6'%3E%3Cpath d='M24 88h26M120 44h18M210 140h30M300 66h22M60 250h24M240 300h28M330 210h18M150 320h26M86 178h20'/%3E%3C/g%3E%3C/svg%3E");
+  --tex-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)' opacity='0.045'/%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
+  --edge-stock:
+    inset 0 1px 0 oklch(var(--lit) / 0.08),
+    inset 1px 0 0 oklch(var(--lit) / 0.04),
+    0 0 0 0.5px oklch(var(--lit) / 0.1),
+    0 1px 0 oklch(0% 0 0 / 0.4);
+  --cast-stock: 6px 5px 12px -6px oklch(0% 0 0 / 0.5);
+  --cast-stock-lift: 12px 10px 20px -8px oklch(0% 0 0 / 0.5);
+  --press-groove:
+    inset 1px 1.5px 3px oklch(0% 0 0 / 0.45),
+    inset -1px -1px 0 oklch(var(--lit) / 0.05),
+    0 0 0 0.5px oklch(0% 0 0 / 0.4);
+  --band-bg: oklch(19% 0.009 55);
+  --band-ink: var(--color-ink);
+  --band-mono: oklch(72% 0.01 60);
+  --shadow-key-press: inset 0 1px 3px oklch(0% 0 0 / 0.5), 0 0 0 0.5px oklch(0% 0 0 / 0.5);
+}

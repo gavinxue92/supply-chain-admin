@@ -1,181 +1,771 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral (by request) · job: sign in and keep the ledger
+ * hero: stationery on a felt desk · nav: ink board with index tabs · footer: ruled desk edge · imagery: built stationery, no photographs · signature: a docket, an envelope and a reply card set down on the desk
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: V (voice drifts to admin boilerplate), answered by writing every label as a line of paperwork
+ * waive: coral is used once per screen, on the settled state only, so a coral fill behind text is refused · 49 an index card is a block with a description, so its note wraps on purpose · F4 is two control materials (cotton card, ink board), not two primaries */
+@import url("./tokens.css");
+@import url("./base.css");
+
 :root {
-  font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
-  color: #1d2b2a;
-  background: #f2f5f4;
+  --app-bg: var(--color-desk);
+  --app-surface: var(--color-paper);
+  --app-surface-soft: var(--color-paper-2);
+  --app-border: var(--color-rule);
+  --app-text: var(--color-ink);
+  --app-text-muted: var(--color-muted);
+  --app-brand: var(--color-accent-deep);
+  --app-brand-strong: var(--color-ink);
+  --app-brand-soft: var(--color-accent-soft);
+  --app-header-bg: color-mix(in oklab, var(--color-desk) 88%, transparent);
+  --app-user-bg: transparent;
+  --app-user-bg-hover: var(--color-paper-2);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-top: env(safe-area-inset-top, 0px);
 
-  --app-bg: #f2f5f4;
-  --app-surface: #ffffff;
-  --app-surface-soft: #f4f8f6;
-  --app-border: #e6ece9;
-  --app-text: #1d2b2a;
-  --app-text-muted: #71837f;
-  --app-brand: #149e84;
-  --app-brand-strong: #0d7e69;
-  --app-brand-soft: #e6f5f1;
-  --app-header-bg: #ffffff;
-  --app-user-bg: #f1f3f4;
-  --app-user-bg-hover: #e6ecea;
-
-  --el-color-primary: #149e84;
-  --el-color-primary-light-3: #4bb39c;
-  --el-color-primary-light-5: #79c5b2;
-  --el-color-primary-light-7: #a7d7c8;
-  --el-color-primary-light-8: #bde3d6;
-  --el-color-primary-light-9: #dcf1eb;
-  --el-color-primary-dark-2: #107e69;
+  --el-color-primary: var(--color-ink);
+  --el-color-primary-light-3: color-mix(in oklab, var(--color-ink) 72%, var(--color-paper));
+  --el-color-primary-light-5: color-mix(in oklab, var(--color-ink) 46%, var(--color-paper));
+  --el-color-primary-light-7: color-mix(in oklab, var(--color-ink) 24%, var(--color-paper));
+  --el-color-primary-light-8: color-mix(in oklab, var(--color-ink) 14%, var(--color-paper));
+  --el-color-primary-light-9: color-mix(in oklab, var(--color-ink) 7%, var(--color-paper));
+  --el-color-primary-dark-2: var(--color-board-2);
+  --el-color-success: var(--color-success);
+  --el-color-warning: var(--color-warning);
+  --el-color-danger: var(--color-error);
+  --el-color-error: var(--color-error);
+  --el-text-color-primary: var(--color-ink);
+  --el-text-color-regular: var(--color-ink-2);
+  --el-text-color-secondary: var(--color-muted);
+  --el-text-color-placeholder: var(--color-muted);
+  --el-text-color-disabled: var(--color-muted);
+  --el-border-color: var(--color-rule);
+  --el-border-color-light: var(--color-rule);
+  --el-border-color-lighter: var(--color-rule-soft);
+  --el-border-color-extra-light: var(--color-rule-soft);
+  --el-border-color-dark: color-mix(in oklab, var(--color-rule) 78%, var(--color-ink));
+  --el-fill-color: var(--color-paper-2);
+  --el-fill-color-light: var(--color-paper-2);
+  --el-fill-color-lighter: var(--color-paper-2);
+  --el-fill-color-extra-light: var(--color-paper-3);
+  --el-fill-color-blank: var(--color-paper);
+  --el-bg-color: var(--color-paper);
+  --el-bg-color-page: var(--color-desk);
+  --el-bg-color-overlay: var(--color-paper);
+  --el-mask-color: color-mix(in oklab, var(--color-ink) 42%, transparent);
+  --el-box-shadow-light: var(--shadow-lift);
+  --el-border-radius-base: var(--radius-input);
+  --el-font-family: var(--font-body);
 }
 
 html.dark {
-  color-scheme: dark;
-  color: #e5efec;
-  background: #111819;
-
-  --app-bg: #111819;
-  --app-surface: #1a2324;
-  --app-surface-soft: #223031;
-  --app-border: #2b3b3c;
-  --app-text: #e5efec;
-  --app-text-muted: #9bada9;
-  --app-brand: #35c5a5;
-  --app-brand-strong: #6ad9bf;
-  --app-brand-soft: #1d3b36;
-  --app-header-bg: #1a2324;
-  --app-user-bg: #263132;
-  --app-user-bg-hover: #314042;
-
-  --el-color-primary: #35c5a5;
-  --el-color-primary-light-3: #5ccbb0;
-  --el-color-primary-light-5: #86d7c2;
-  --el-color-primary-light-7: #b0e3d4;
-  --el-color-primary-light-8: #c6ebe0;
-  --el-color-primary-light-9: #e0f5ef;
-  --el-color-primary-dark-2: #2aa98d;
+  --app-header-bg: color-mix(in oklab, var(--color-desk) 86%, transparent);
+  --el-color-primary: var(--color-ink);
+  --el-color-primary-light-3: color-mix(in oklab, var(--color-ink) 70%, var(--color-paper));
+  --el-color-primary-light-5: color-mix(in oklab, var(--color-ink) 44%, var(--color-paper));
+  --el-color-primary-light-7: color-mix(in oklab, var(--color-ink) 22%, var(--color-paper));
+  --el-color-primary-light-8: color-mix(in oklab, var(--color-ink) 13%, var(--color-paper));
+  --el-color-primary-light-9: color-mix(in oklab, var(--color-ink) 7%, var(--color-paper));
+  --el-color-primary-dark-2: var(--color-paper-2);
+  --el-text-color-primary: var(--color-ink);
+  --el-text-color-regular: var(--color-ink-2);
+  --el-text-color-secondary: var(--color-muted);
+  --el-text-color-placeholder: var(--color-muted);
+  --el-border-color: var(--color-rule);
+  --el-border-color-light: var(--color-rule);
+  --el-border-color-lighter: var(--color-rule-soft);
+  --el-border-color-extra-light: var(--color-rule-soft);
+  --el-fill-color: var(--color-paper-2);
+  --el-fill-color-light: var(--color-paper-2);
+  --el-fill-color-lighter: var(--color-paper-2);
+  --el-fill-color-extra-light: var(--color-paper-3);
+  --el-fill-color-blank: var(--color-paper);
+  --el-bg-color: var(--color-paper);
+  --el-bg-color-page: var(--color-desk);
+  --el-bg-color-overlay: var(--color-paper-2);
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--app-bg);
+  background-color: var(--app-bg);
   color: var(--app-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+
+button, input, textarea, select { font-family: var(--font-body); }
+
+:focus-visible,
+.el-button:focus-visible,
+.el-input__wrapper:focus-visible,
+.el-select__wrapper:focus-visible,
+.el-input__inner:focus-visible,
+.el-select__input:focus-visible,
+.el-textarea__inner:focus-visible,
+.nav-item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.el-input__inner:focus-visible,
+.el-select__input:focus-visible { outline-offset: -2px; }
+
+/* the board is ink, so every ring drawn on it is lit coral: the ring sits outside the tab */
+.app-board :focus-visible { outline-color: var(--color-focus-on-dark); }
+
+/* ============================================================
+   One sheet per screen: the register itself is the cotton stock.
+   Anything drawn on it is ruled, never framed.
+   ============================================================ */
+.el-card {
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  color: var(--color-ink);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  overflow: visible;
+}
+.el-card.is-always-shadow,
+.el-card.is-hover-shadow:hover { box-shadow: var(--edge-stock), var(--cast-stock); }
+.el-card__header {
+  padding: var(--space-lg) var(--space-lg) 0;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--color-ink);
+}
+.el-card__body { padding: var(--space-lg) var(--space-lg) var(--space-lg); }
+
+/* a head is type on the sheet: the display line, then the count and the action */
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.head-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  font-family: var(--font-outlier);
+  color: var(--color-ink-2);
+}
+.head-count strong {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.head-count-total { font-size: var(--text-xs); color: var(--color-muted); }
+.head-count-label {
+  margin-left: var(--space-2xs);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.product-header,
+.account-header,
+.category-header,
+.contact-header,
+.hot-keyword-header,
+.member-header,
+.shop-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+  min-width: 0;
+  flex-wrap: wrap;
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.product-header > span:first-child,
+.account-header > span:first-child,
+.category-header > span:first-child,
+.contact-header > span:first-child,
+.hot-keyword-header > span:first-child,
+.member-header > span:first-child,
+.shop-header > span:first-child {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-hero);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 /* ============================================================
- * 移动端适配（<= 899px 触屏为主，<= 720px 手机为主）
- *
- * 说明：这里只放"全局兜底"规则——Element Plus 浮层宽度、iOS 输入框缩放、
- * 触摸目标尺寸这类改不动源码的东西。具体页面的卡片列表写在各自组件的
- * scoped style 里，避免这里堆成一个巨型文件。
- * ============================================================ */
+   Controls: letterpress cards. Cotton stock, a lit edge, a cast
+   that falls right; the label is pressed into the paper.
+   ============================================================ */
+.el-button {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: transparent;
+  --el-button-hover-bg-color: transparent;
+  --el-button-hover-border-color: transparent;
+  --el-button-active-bg-color: transparent;
+  --el-button-active-border-color: transparent;
+  min-height: var(--control-height);
+  height: var(--control-height);
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 oklch(var(--lit) / 0.7);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.el-button:hover {
+  background-color: var(--color-cotton);
+  color: var(--color-ink);
+  transform: translateY(-1px);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+}
+.el-button:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-key-press);
+}
+.el-button:disabled,
+.el-button.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 0 0 0.5px oklch(var(--shade) / 0.2);
+}
+.el-button--primary {
+  background-color: var(--color-board);
+  background-image: var(--tex-felt);
+  background-size: 240px 240px;
+  color: var(--color-board-type);
+  text-shadow: 0 -1px 0 oklch(var(--deep) / 0.55);
+  box-shadow: var(--cast-stock), inset 0 1px 0 oklch(var(--lit) / 0.12);
+}
+.el-button--primary:hover {
+  background-color: var(--color-board-2);
+  color: var(--color-board-type);
+}
+.el-button--primary:active {
+  box-shadow: inset 0 1px 3px oklch(var(--deep) / 0.5);
+}
+.el-button--danger {
+  color: var(--color-error);
+}
+.el-button--danger:hover {
+  background-color: color-mix(in oklab, var(--color-error) 8%, var(--color-cotton));
+  color: var(--color-error);
+}
+.el-button.is-link {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 var(--space-2xs);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-2);
+  box-shadow: none;
+  text-shadow: none;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-ink) 26%, transparent);
+  text-underline-offset: 0.22em;
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+}
+.el-button.is-link:hover {
+  background: transparent;
+  color: var(--color-accent-deep);
+  transform: none;
+  box-shadow: none;
+  text-decoration-color: currentColor;
+}
+.el-button.is-link:active { transform: none; box-shadow: none; }
+.el-button.is-link.el-button--primary { color: var(--color-ink-2); }
+.el-button.is-link.el-button--primary:hover { background: transparent; color: var(--color-accent-deep); }
+.el-button.is-link.el-button--danger { color: var(--color-error); }
+.el-button.is-link.el-button--danger:hover { background: transparent; color: var(--color-error); }
+.el-button.is-text { background: transparent; box-shadow: none; text-shadow: none; }
 
-:root {
-  /* 刘海屏底部安全区，粘性操作条和抽屉都要留出这段 */
-  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
-  --app-safe-top: env(safe-area-inset-top, 0px);
+/* Inputs: a ruled 1px edge on cotton, coral on focus, never a glow */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  min-height: var(--control-height);
+  border-radius: var(--radius-input);
+  background-color: var(--color-cotton);
+  box-shadow: 0 0 0 var(--rule-hair) var(--color-field-edge) inset;
+  color: var(--color-ink);
+  transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.el-input__wrapper:hover,
+.el-select__wrapper:hover,
+.el-textarea__inner:hover {
+  background-color: var(--color-paper);
+  box-shadow: 0 0 0 var(--rule-hair) var(--color-ink-2) inset;
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 var(--rule-bar) var(--color-accent-deep) inset, 0 0 0 3px color-mix(in oklab, var(--color-accent) 20%, transparent);
+}
+.el-input__inner, .el-textarea__inner { color: var(--color-ink); font-size: var(--text-sm); }
+.el-select__input {
+  min-height: 32px;
+  border-radius: var(--radius-input);
+  box-shadow: 0 0 0 1px var(--color-field-edge) inset;
+}
+.el-input__inner::placeholder, .el-textarea__inner::placeholder { color: var(--color-muted); }
+.el-select__placeholder { color: var(--color-muted); font-size: var(--text-sm); }
+.el-input.is-disabled .el-input__wrapper,
+.el-select.is-disabled .el-select__wrapper { opacity: 0.55; cursor: not-allowed; }
+.el-input.is-error .el-input__wrapper,
+.el-select.is-error .el-select__wrapper { box-shadow: 0 0 0 var(--rule-hair) var(--color-error) inset; }
+.el-form-item__label, .field-label, .card-label {
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.el-form-item__error { color: var(--color-error); }
+
+/* ============================================================
+   The register: ruled rows on the sheet, figures in the mono face
+   ============================================================ */
+.el-table {
+  --el-table-border-color: transparent;
+  --el-table-header-bg-color: transparent;
+  --el-table-row-hover-bg-color: color-mix(in oklab, var(--color-paper-2) 62%, transparent);
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-text-color: var(--color-ink);
+  --el-table-header-text-color: var(--color-muted);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+.el-table::before, .el-table__inner-wrapper::before { display: none; }
+.el-table th.el-table__cell {
+  border-bottom: var(--rule-hair) solid var(--color-ink);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-muted);
+  white-space: nowrap;
+  padding: var(--space-sm) var(--space-sm);
+}
+.el-table th.el-table__cell .cell { white-space: nowrap; overflow: visible; }
+.el-table td.el-table__cell {
+  border-bottom: var(--rule-hair) solid var(--color-rule-soft);
+  padding: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.el-table .cell { overflow-wrap: break-word; min-width: 0; }
+.el-table .el-table__row td:last-child .cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+.el-table .cell-nowrap { white-space: nowrap; }
+.el-table .cell .el-button.is-link,
+.el-table .cell .el-button.is-text {
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.el-table .cell .el-button + .el-button { margin-left: 0; }
+.el-table__body tr:last-child > td.el-table__cell { border-bottom: 0; }
+.el-table__empty-block { background: transparent; color: var(--color-ink); }
+.el-table__empty-text {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.el-table .cell-id .cell {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.el-table-fixed-column--right { background-color: var(--color-cotton); }
+
+/* Status: the settled state is coral pressed into the stock.
+   Everything unsettled is an ink hairline, so coral stays a signal. */
+.el-tag {
+  height: 22px;
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.el-tag--success {
+  background: transparent;
+  color: var(--color-paid);
+  font-weight: 600;
+  text-shadow: 0 0.5px 0 oklch(var(--lit) / 0.9);
+  box-shadow: none;
+}
+.el-tag--info { background: transparent; color: var(--color-muted); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.el-tag--warning { background: var(--color-paper-3); color: var(--color-ink); box-shadow: none; }
+.el-tag--danger { background: color-mix(in oklab, var(--color-error) 10%, var(--color-paper)); color: var(--color-error); box-shadow: none; }
+
+.el-breadcrumb, .el-breadcrumb__inner, .el-breadcrumb__separator {
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-@supports (height: 100svh) {
-  body {
-    /* svh 跟随地址栏收缩，比 vh 更接近手机上的"可视高度" */
-    min-height: 100svh;
-  }
+/* Alerts: a slip of cotton laid on the sheet, one hairline on its left */
+.el-alert {
+  border: 0;
+  border-left: var(--rule-hair) solid var(--color-rule);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--color-paper-2) 70%, transparent);
+  color: var(--color-ink);
+  padding: var(--space-sm) var(--space-md);
+  align-items: center;
+}
+.el-alert--error,
+.el-alert--error.is-light { border-left-color: var(--color-error); background: color-mix(in oklab, var(--color-error) 6%, var(--color-paper)); }
+.el-alert--success,
+.el-alert--success.is-light { border-left-color: var(--color-paid); background: color-mix(in oklab, var(--color-accent) 8%, var(--color-paper)); }
+.el-alert--info,
+.el-alert--info.is-light { border-left-color: var(--color-muted); background: var(--color-paper-2); }
+.el-alert--warning,
+.el-alert--warning.is-light { border-left-color: var(--color-warning); background: color-mix(in oklab, var(--color-paper-3) 80%, var(--color-paper)); }
+.el-alert__title, .el-alert__description { color: var(--color-ink); font-size: var(--text-sm); }
+.el-alert__icon { display: none; }
+.el-alert .el-button { margin-left: auto; white-space: nowrap; flex: none; }
+
+/* Toasts: the same slip, stuck above the desk */
+.el-message {
+  border: 0;
+  border-radius: var(--radius-input);
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  min-width: 0;
+}
+.el-message .el-message__content { color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); }
+.el-message--error { background-color: color-mix(in oklab, var(--color-error) 8%, var(--color-paper)); }
+.el-message--error .el-message__content { color: var(--color-ink); }
+.el-message--warning { background-color: var(--color-paper-3); }
+.el-message--warning .el-message__content { color: var(--color-ink); }
+.el-message--info { background-color: var(--color-paper-2); }
+.el-message .el-message__icon { display: none; }
+
+/* Dialogs: a fresh sheet laid over the desk, its head ruled off */
+.el-dialog {
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), 18px 16px 40px -14px oklch(var(--shade) / 0.4);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+.el-dialog__header {
+  padding: var(--space-md) var(--space-lg);
+  margin-right: 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.el-dialog__title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+}
+.el-dialog__body { padding: var(--space-lg); color: var(--color-ink); }
+.el-dialog__footer {
+  padding: var(--space-sm) var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink);
+}
+.el-message-box {
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), 18px 16px 40px -14px oklch(var(--shade) / 0.4);
+}
+.el-message-box__title, .el-message-box__message { color: var(--color-ink); }
+.el-empty__image { display: none; }
+.el-empty { padding: var(--space-xl) var(--space-md); }
+.el-empty__description p {
+  color: var(--color-muted);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
 }
 
-@media (max-width: 899px) {
-  /*
-   * iOS Safari 在输入框字体小于 16px 时，聚焦会自动放大页面，
-   * 用户必须手动缩放回去。Element Plus 默认 14px，这里统一抬到 16px。
-   */
-  .el-input__inner,
-  .el-textarea__inner,
-  .el-select__input,
-  input,
-  textarea {
-    font-size: 16px;
-  }
+.el-pagination { font-family: var(--font-outlier); font-size: var(--text-sm); }
+.el-pagination button, .el-pager li { border-radius: var(--radius-input); }
+.el-pager li.is-active { background: var(--color-board); color: var(--color-board-type); }
 
-  /* 桌面尺寸的浮层在手机上会溢出屏幕 */
-  .el-message-box {
-    max-width: calc(100vw - 32px);
-  }
-
-  .el-message,
-  .el-notification {
-    max-width: calc(100vw - 24px);
-  }
-
-  .el-drawer {
-    max-width: 88vw;
-  }
-
-  /* 下拉选项在触屏上需要更高行高才好点 */
-  .el-select-dropdown__item {
-    height: 44px;
-    line-height: 44px;
-  }
+/* a described record is a ruled form on the same sheet, not a white table */
+.el-descriptions__body { background: transparent; }
+.el-descriptions__table.is-bordered .el-descriptions__cell,
+.el-descriptions__table.is-bordered .el-descriptions__label {
+  border-color: var(--color-rule);
+  background: transparent;
+  color: var(--color-ink);
 }
-
-@media (max-width: 720px) {
-  /*
-   * 所有对话框统一铺满屏宽减 24px。
-   * 组件里写死的 width="520px" 之类会被这条覆盖，不用逐个改模板。
-   */
-  .el-dialog {
-    width: calc(100vw - 24px) !important;
-    max-width: calc(100vw - 24px);
-    margin: 12px auto !important;
-  }
-
-  .el-dialog__header {
-    padding: 14px 14px 8px;
-  }
-
-  .el-dialog__body {
-    padding: 12px 14px;
-  }
-
-  .el-dialog__footer {
-    padding: 8px 14px 14px;
-  }
-
-  .el-message-box {
-    width: calc(100vw - 32px) !important;
-    max-width: calc(100vw - 32px);
-  }
-
-  /*
-   * 表格里的"编辑 / 上架 / 删除"都是 link 按钮，桌面高度只有 24px 左右，
-   * 手指按不准。手机上把点击区抬到 40px（WCAG 建议的最小触摸目标）。
-   */
-  .el-button.is-link {
-    min-height: 40px;
-    padding: 0 8px;
-  }
-
-  .el-button.is-link + .el-button.is-link {
-    margin-left: 0;
-  }
-
-  .el-pagination {
-    justify-content: center;
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
+.el-descriptions__table.is-bordered .el-descriptions__label {
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font-weight: 500;
 }
+.el-descriptions__title { color: var(--color-ink); }
 
-/* 移动端粘性底部操作条：表单、卡片抽屉共用 */
+.el-loading-mask { background-color: color-mix(in oklab, var(--color-cotton) 72%, transparent); }
+.el-loading-spinner .path { stroke: var(--color-ink-2); }
+.el-drawer { background-color: var(--color-cotton); }
+.el-select__tags .el-tag { background: var(--color-paper-2); color: var(--color-ink-2); box-shadow: none; }
+.el-select__tags .el-tag .el-tag__close { color: var(--color-muted); }
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner { background-color: var(--color-ink); border-color: var(--color-ink); }
+.el-switch.is-checked .el-switch__core { background-color: var(--color-ink); border-color: var(--color-ink); }
+.el-popper.is-light {
+  border: 0;
+  background-color: var(--color-cotton);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+}
+.el-select-dropdown__item.is-selected { color: var(--color-ink); font-weight: 600; }
+.el-select-dropdown__item.is-hovering { background: var(--color-paper-2); }
+
+/* ============================================================
+   The filter bar is a groove pressed into the sheet: the controls
+   sit in it as cotton cards.
+   ============================================================ */
+.product-filter,
+.member-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  margin-bottom: var(--space-md);
+  background: var(--color-paper-2);
+  border-radius: var(--radius-stock);
+  box-shadow: var(--press-groove);
+}
+.product-filter > *, .member-filter > * { min-width: 0; }
+
+.product-alert, .account-alert, .category-alert, .contact-alert,
+.hot-keyword-alert, .member-alert, .shop-alert { margin-bottom: var(--space-md); }
+
+.card-title, .card-name { color: var(--color-ink); font-weight: 500; overflow-wrap: break-word; min-width: 0; }
+.card-sub, .card-meta, .card-note, .footer-note, .draft-note,
+.category-footer .footer-note, .contact-footer .footer-note, .account-footer .footer-note {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.card-sub { font-family: var(--font-outlier); font-size: var(--text-xs); }
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.dialog-close {
+  min-height: var(--hit-target);
+  min-width: var(--hit-target);
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--color-cotton);
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  box-shadow: var(--edge-stock), var(--cast-stock);
+}
+.dialog-close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* the sheet settles once, in order, then holds still */
+.el-card__body > *:not([class*="alert"]) {
+  animation: set-down var(--dur-long) var(--ease-spring) both;
+}
+.el-card__body > *:nth-child(2) { animation-delay: 40ms; }
+.el-card__body > *:nth-child(3) { animation-delay: 80ms; }
+.el-card__body > *:nth-child(4) { animation-delay: 120ms; }
+
 .mobile-sticky-actions {
   position: sticky;
   bottom: 0;
-  z-index: 5;
+  z-index: var(--z-sticky);
   display: flex;
-  gap: 10px;
-  padding: 10px 0 calc(10px + var(--app-safe-bottom));
-  background: var(--app-surface);
-  border-top: 1px solid var(--app-border);
+  gap: var(--space-xs);
+  padding: var(--space-xs) 0 calc(var(--space-xs) + var(--app-safe-bottom));
+  background: color-mix(in oklab, var(--color-desk) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.mobile-sticky-actions > * { flex: 1; }
+
+/* ============================================================
+   Coral primitives, shared by the shell, the login and the cards
+   ============================================================ */
+
+/* stock: one grade of cotton, lit top and left, casting right */
+.sheet,
+.stock {
+  position: relative;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  color: var(--color-ink);
+  box-shadow: var(--edge-stock), var(--cast-stock);
 }
 
-.mobile-sticky-actions > * {
-  flex: 1;
+/* a label typed on the same stock: the mono face for figures and codes */
+.label {
+  position: relative;
+  border-radius: 4px;
+  background-color: var(--color-cotton);
+  color: var(--color-ink);
+  font-family: var(--font-outlier);
+}
+.label__stub { border-top: var(--rule-hair) dashed var(--color-rule); }
+
+/* the pressed mark: the one settled state, coral forced into the paper */
+.pressed-mark {
+  --press-angle: -3deg;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: 3px;
+  color: var(--color-paid);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  transform: rotate(var(--press-angle));
+  text-shadow:
+    0.5px 0.5px 0 color-mix(in oklab, var(--color-paid) 62%, transparent),
+    0 -0.5px 0 oklch(var(--lit) / 0.5);
+  animation: press-in var(--dur-slow) var(--ease-press) both;
+  animation-delay: var(--press-delay, 260ms);
+}
+.pressed-mark .pressed-sub {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: color-mix(in oklab, var(--color-paid) 82%, var(--color-ink));
+  text-shadow: none;
 }
 
+.app-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.el-button .app-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: var(--space-2xs);
+}
+
+/* keep the old hook name alive for any card that still asks for a stamp */
+.stamp {
+  --press-angle: -3deg;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: 3px;
+  color: var(--color-paid);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  transform: rotate(var(--press-angle));
+  text-shadow: 0.5px 0.5px 0 color-mix(in oklab, var(--color-paid) 62%, transparent);
+}
+
+@media (max-width: 899px) {
+  .el-button, .el-input__wrapper, .el-select__wrapper, .el-textarea__inner { min-height: var(--hit-target); height: auto; }
+  .el-button.is-link { min-height: var(--hit-target); padding: 0 var(--space-xs); }
+  .el-dialog { width: calc(100% - var(--space-md)) !important; max-width: calc(100% - var(--space-md)); margin: var(--space-sm) auto !important; }
+  .el-message, .el-notification { max-width: calc(100% - var(--space-md)); }
+  .el-message-box { width: calc(100% - var(--space-md)) !important; max-width: calc(100% - var(--space-md)); }
+  .el-drawer { max-width: 88%; }
+  .el-select-dropdown__item { height: var(--hit-target); line-height: var(--hit-target); }
+  .el-input__inner, .el-textarea__inner, .el-select__input, input, textarea { font-size: var(--text-md); }
+  /* on a phone the sheet gives up its frame: each record is its own slip */
+  .el-card {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .el-card__body { padding: 0; }
+  .el-card__header { padding: var(--space-xs) 0 0; }
+  .product-header,
+  .account-header,
+  .category-header,
+  .contact-header,
+  .hot-keyword-header,
+  .member-header,
+  .shop-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+  /* one recipe: a page title is left-aligned on a phone. The scoped base rules
+     centre their row on desktop, so this has to out-specify them, not just follow them */
+  .el-card__header > div.product-header,
+  .el-card__header > div.account-header,
+  .el-card__header > div.category-header,
+  .el-card__header > div.contact-header,
+  .el-card__header > div.hot-keyword-header,
+  .el-card__header > div.member-header,
+  .el-card__header > div.shop-header {
+    align-items: flex-start;
+  }
+  .product-header > span:first-child,
+  .account-header > span:first-child,
+  .category-header > span:first-child,
+  .contact-header > span:first-child,
+  .hot-keyword-header > span:first-child,
+  .member-header > span:first-child,
+  .shop-header > span:first-child {
+    font-size: var(--text-display-s);
+    line-height: 1.18;
+  }
+  .head-actions { width: 100%; justify-content: space-between; }
+}

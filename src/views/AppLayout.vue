@@ -7,7 +7,7 @@ import { useAuthStore } from '../stores/auth'
 import { useIsMobile } from '../composables/useIsMobile'
 import type { AccountApiResult } from '../types/account'
 
-type MenuIcon = 'product' | 'category' | 'contact' | 'account'
+type MenuIcon = 'box' | 'grid' | 'headset' | 'hash' | 'store' | 'id' | 'users'
 interface MenuItem {
   index: string
   label: string
@@ -70,15 +70,15 @@ watch(
 )
 
 const menuItems = computed<MenuItem[]>(() => [
-  { index: '/products', label: '产品管理', icon: 'product' },
-  { index: '/categories', label: '分类管理', icon: 'category' },
+  { index: '/products', label: '产品管理', icon: 'box' },
+  { index: '/categories', label: '分类管理', icon: 'grid' },
   ...(auth.role === 'ADMIN'
     ? ([
-        { index: '/contact', label: '客服配置', icon: 'contact' },
-        { index: '/hot-keywords', label: '搜索热词', icon: 'contact' },
-        { index: '/shop', label: '店铺信息', icon: 'contact' },
-        { index: '/accounts', label: '账号管理', icon: 'account' },
-        { index: '/members', label: '会员管理', icon: 'account' },
+        { index: '/contact', label: '客服配置', icon: 'headset' },
+        { index: '/hot-keywords', label: '搜索热词', icon: 'hash' },
+        { index: '/shop', label: '店铺信息', icon: 'store' },
+        { index: '/accounts', label: '账号管理', icon: 'id' },
+        { index: '/members', label: '会员管理', icon: 'users' },
       ] as MenuItem[])
     : []),
 ])
@@ -95,6 +95,16 @@ const avatarInitials = computed(() => {
     ? parts.slice(0, 2).map((part) => part[0]).join('').toUpperCase()
     : name.slice(0, 2).toUpperCase()
 })
+
+/** 台面上的钟：值班的人随时知道现在几点 */
+const now = ref(new Date())
+const clockLabel = computed(() =>
+  now.value.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }),
+)
+const dateLabel = computed(() =>
+  now.value.toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }).replace(/\//g, '.'),
+)
+let clockTimer: number | undefined
 
 const userMenuOpen = ref(false)
 const userMenuRef = ref<HTMLElement | null>(null)
@@ -118,10 +128,14 @@ function onKeydown(event: KeyboardEvent) {
 onMounted(() => {
   document.addEventListener('click', onDocumentClick)
   document.addEventListener('keydown', onKeydown)
+  clockTimer = window.setInterval(() => {
+    now.value = new Date()
+  }, 20000)
 })
 onUnmounted(() => {
   document.removeEventListener('click', onDocumentClick)
   document.removeEventListener('keydown', onKeydown)
+  if (clockTimer) window.clearInterval(clockTimer)
   document.body.style.overflow = ''
 })
 
@@ -201,190 +215,147 @@ async function logout() {
 </script>
 
 <template>
-  <div class="app-shell">
-    <svg class="icon-sprite" aria-hidden="true">
-      <symbol id="icon-product" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </symbol>
-      <symbol id="icon-category" viewBox="0 0 24 24">
-        <path d="M12 3 3 8l9 5 9-5-9-5Z" />
-        <path d="m3 13 9 5 9-5" />
-      </symbol>
-      <symbol id="icon-contact" viewBox="0 0 24 24">
-        <path d="M4 13a8 8 0 0 1 16 0" />
-        <rect x="3" y="13" width="4" height="6" rx="1.5" />
-        <rect x="17" y="13" width="4" height="6" rx="1.5" />
-        <path d="M19 19a3 3 0 0 1-3 2h-2" />
-      </symbol>
-      <symbol id="icon-account" viewBox="0 0 24 24">
-        <circle cx="9" cy="8" r="3" />
-        <path d="M3 20a6 6 0 0 1 12 0" />
-        <path d="M16 5.5a3 3 0 0 1 0 5" />
-        <path d="M18 14a6 6 0 0 1 3 5" />
-      </symbol>
-      <symbol id="icon-user" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="3.2" />
-        <path d="M5 20a7 7 0 0 1 14 0" />
-      </symbol>
-      <symbol id="icon-moon" viewBox="0 0 24 24">
-        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
-      </symbol>
-      <symbol id="icon-sun" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-      </symbol>
-      <symbol id="icon-fold" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M9 4v16" />
-        <path d="m16 9-3 3 3 3" />
-      </symbol>
-      <symbol id="icon-expand" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M9 4v16" />
-        <path d="m13 9 3 3-3 3" />
-      </symbol>
-      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
-        <path d="m6 9 6 6 6-6" />
-      </symbol>
-      <symbol id="icon-edit-user" viewBox="0 0 24 24">
-        <circle cx="9" cy="8" r="3" />
-        <path d="M3 20a6 6 0 0 1 11-3.3" />
-        <path d="m15.5 18.5 4-4 2 2-4 4h-2v-2Z" />
-      </symbol>
-      <symbol id="icon-logout" viewBox="0 0 24 24">
-        <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
-        <path d="m14 8 4 4-4 4" />
-        <path d="M18 12H9" />
-      </symbol>
-    </svg>
+  <div class="app-shell" :class="{ 'is-board-collapsed': collapsed && !isMobile }">
 
-    <header class="app-header">
-      <button
-        v-if="isMobile"
-        type="button"
-        class="drawer-toggle"
-        :aria-expanded="drawerOpen"
-        :aria-label="drawerOpen ? '关闭导航菜单' : '打开导航菜单'"
-        @click.stop="toggleDrawer"
-      >
-        <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-      <div class="header-brand" :class="{ 'is-collapsed': collapsed && !isMobile }">
-        <span class="brand-mark"><svg class="app-icon"><use href="#icon-product" /></svg></span>
-        <span v-if="!collapsed || isMobile" class="brand-text">供应链管理</span>
+    <aside
+      class="app-aside app-board"
+      :class="{
+        'is-collapsed': collapsed && !isMobile,
+        'is-drawer': isMobile,
+        'is-open': isMobile && drawerOpen,
+      }"
+    >
+      <div class="header-brand board-head" :class="{ 'is-collapsed': collapsed && !isMobile }">
+        <span class="board-mark" aria-hidden="true">
+          <svg class="app-icon"><use href="#i-leaf" /></svg>
+        </span>
+        <span v-if="!collapsed || isMobile" class="board-wordmark">
+          <span class="board-name">供应链管理</span>
+          <span class="board-strap">scm / 台账</span>
+        </span>
       </div>
-      <el-breadcrumb separator="/" class="header-breadcrumb">
-        <el-breadcrumb-item :to="{ name: 'home' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item v-if="currentTitle">{{ currentTitle }}</el-breadcrumb-item>
-      </el-breadcrumb>
-      <div class="header-right">
-        <div ref="userMenuRef" class="user-menu">
-          <button
-            type="button"
-            class="user-trigger"
-            :class="{ 'is-open': userMenuOpen }"
-            aria-haspopup="menu"
-            :aria-expanded="userMenuOpen"
-            @click="toggleUserMenu"
-          >
-            <span class="user-avatar">{{ avatarInitials }}</span>
-            <span class="user-meta">
-              <span class="user-name">{{ auth.displayName }}</span>
-              <span class="user-role">{{ roleLabel }}</span>
-            </span>
-            <svg class="app-icon user-chevron" :class="{ 'is-open': userMenuOpen }">
-              <use href="#icon-chevron-down" />
-            </svg>
-          </button>
 
-          <div v-if="userMenuOpen" class="user-dropdown" role="menu">
-            <div class="dropdown-profile">
-              <span class="dropdown-name">{{ auth.displayName }}</span>
-              <span class="dropdown-subtitle">{{ auth.username }}</span>
+      <nav class="app-nav" aria-label="主导航">
+        <button
+          v-for="(item, position) in menuItems"
+          :key="item.index"
+          type="button"
+          class="nav-item"
+          :class="{ 'is-active': route.path === item.index }"
+          :title="collapsed && !isMobile ? item.label : undefined"
+          @click="navigate(item.index)"
+        >
+          <span class="nav-index" aria-hidden="true">{{ String(position + 1).padStart(2, '0') }}</span>
+          <svg class="app-icon" aria-hidden="true"><use :href="`#i-${item.icon}`" /></svg>
+          <span v-if="!collapsed || isMobile" class="nav-label">{{ item.label }}</span>
+        </button>
+      </nav>
+
+      <div class="board-foot">
+        <button
+          type="button"
+          class="board-action"
+          :title="darkMode ? '切换浅色模式' : '切换深色模式'"
+          @click="toggleDarkMode"
+        >
+          <svg class="app-icon" aria-hidden="true">
+            <use :href="darkMode ? '#i-sun' : '#i-moon'" />
+          </svg>
+          <span v-if="!collapsed || isMobile" class="board-action-label">
+            {{ darkMode ? '浅色模式' : '深色模式' }}
+          </span>
+        </button>
+        <button
+          v-if="!isMobile"
+          type="button"
+          class="board-action"
+          :title="collapsed ? '展开侧边栏' : '收起侧边栏'"
+          @click="toggleCollapsed"
+        >
+          <svg class="app-icon" aria-hidden="true">
+            <use :href="collapsed ? '#i-panel-open' : '#i-panel'" />
+          </svg>
+          <span v-if="!collapsed" class="board-action-label">收起</span>
+        </button>
+        <span v-if="!collapsed || isMobile" class="board-version">v1.0 · 2026</span>
+      </div>
+    </aside>
+
+    <div class="app-canvas">
+      <header class="app-header">
+        <button
+          v-if="isMobile"
+          type="button"
+          class="drawer-toggle"
+          :aria-expanded="drawerOpen"
+          :aria-label="drawerOpen ? '关闭导航菜单' : '打开导航菜单'"
+          @click.stop="toggleDrawer"
+        >
+          <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <el-breadcrumb separator="/" class="header-breadcrumb">
+          <el-breadcrumb-item :to="{ name: 'home' }">首页</el-breadcrumb-item>
+          <el-breadcrumb-item v-if="currentTitle && route.name !== 'home'">{{ currentTitle }}</el-breadcrumb-item>
+        </el-breadcrumb>
+
+        <div class="header-right">
+          <span class="header-clock" aria-hidden="true">
+            <span class="clock-time">{{ clockLabel }}</span>
+            <span class="clock-date">{{ dateLabel }}</span>
+          </span>
+          <div ref="userMenuRef" class="user-menu">
+            <button
+              type="button"
+              class="user-trigger"
+              :class="{ 'is-open': userMenuOpen }"
+              aria-haspopup="menu"
+              :aria-expanded="userMenuOpen"
+              @click="toggleUserMenu"
+            >
+              <span class="user-avatar">{{ avatarInitials }}</span>
+              <span class="user-meta">
+                <span class="user-name">{{ auth.displayName }}</span>
+                <span class="user-role">{{ roleLabel }}</span>
+              </span>
+              <svg class="app-icon user-chevron" :class="{ 'is-open': userMenuOpen }" aria-hidden="true">
+                <use href="#i-chevron-down" />
+              </svg>
+            </button>
+
+            <div v-if="userMenuOpen" class="user-dropdown" role="menu">
+              <div class="dropdown-profile">
+                <span class="dropdown-name">{{ auth.displayName }}</span>
+                <span class="dropdown-subtitle">{{ auth.username }}</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" role="menuitem" @click="openNicknameDialog">
+                <svg class="app-icon" aria-hidden="true"><use href="#i-edit" /></svg>
+                <span>修改昵称</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item is-danger" role="menuitem" @click="logout">
+                <svg class="app-icon" aria-hidden="true"><use href="#i-logout" /></svg>
+                <span>退出登录</span>
+              </button>
             </div>
-            <div class="dropdown-divider"></div>
-            <button type="button" class="dropdown-item" role="menuitem" @click="openNicknameDialog">
-              <svg class="app-icon"><use href="#icon-edit-user" /></svg>
-              <span>修改昵称</span>
-            </button>
-            <div class="dropdown-divider"></div>
-            <button type="button" class="dropdown-item is-danger" role="menuitem" @click="logout">
-              <svg class="app-icon"><use href="#icon-logout" /></svg>
-              <span>退出登录</span>
-            </button>
           </div>
         </div>
-      </div>
-    </header>
-
-    <div class="app-body">
-      <div
-        v-if="isMobile && drawerOpen"
-        class="aside-scrim"
-        aria-hidden="true"
-        @click="drawerOpen = false"
-      />
-      <aside
-        class="app-aside"
-        :class="{
-          'is-collapsed': collapsed && !isMobile,
-          'is-drawer': isMobile,
-          'is-open': isMobile && drawerOpen,
-        }"
-      >
-        <nav class="app-nav" aria-label="主导航">
-          <button
-            v-for="item in menuItems"
-            :key="item.index"
-            type="button"
-            class="nav-item"
-            :class="{ 'is-active': route.path === item.index }"
-            :title="collapsed && !isMobile ? item.label : undefined"
-            @click="navigate(item.index)"
-          >
-            <svg class="app-icon"><use :href="`#icon-${item.icon}`" /></svg>
-            <span v-if="!collapsed || isMobile" class="nav-label">{{ item.label }}</span>
-          </button>
-        </nav>
-
-        <div class="aside-footer">
-          <button
-            type="button"
-            class="nav-item"
-            :title="darkMode ? '切换浅色模式' : '切换深色模式'"
-            @click="toggleDarkMode"
-          >
-            <svg class="app-icon">
-              <use :href="darkMode ? '#icon-sun' : '#icon-moon'" />
-            </svg>
-            <span v-if="!collapsed || isMobile" class="nav-label">
-              {{ darkMode ? '浅色模式' : '深色模式' }}
-            </span>
-          </button>
-          <button
-            v-if="!isMobile"
-            type="button"
-            class="nav-item"
-            :title="collapsed ? '展开侧边栏' : '收起侧边栏'"
-            @click="toggleCollapsed"
-          >
-            <svg class="app-icon">
-              <use :href="collapsed ? '#icon-expand' : '#icon-fold'" />
-            </svg>
-            <span v-if="!collapsed" class="nav-label">收起</span>
-          </button>
-        </div>
-      </aside>
+      </header>
 
       <main class="app-main">
         <router-view />
       </main>
     </div>
+
+    <div
+      v-if="isMobile && drawerOpen"
+      class="aside-scrim"
+      aria-hidden="true"
+      @click="drawerOpen = false"
+    />
 
     <el-dialog v-model="nicknameDialogVisible" title="修改昵称" width="440px" destroy-on-close>
       <el-form label-width="80px" @submit.prevent="submitNickname">
@@ -415,426 +386,407 @@ async function logout() {
 </template>
 
 <style scoped>
-.icon-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
-.app-icon {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .app-shell {
-  min-height: 100vh;
+  --board-w: 244px;
+  display: flex;
+  align-items: stretch;
+  min-height: 100svh;
+  background: transparent;
+}
+.app-shell.is-board-collapsed { --board-w: 76px; }
+
+/* ---- the board: one ink panel clamp to the left edge of the desk ---- */
+.app-board {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: var(--z-sticky-nav);
   display: flex;
   flex-direction: column;
-  background: var(--app-bg);
-  color: var(--app-text);
+  gap: var(--space-lg);
+  width: var(--board-w);
+  padding: var(--space-lg) var(--space-sm) var(--space-md);
+  background-color: var(--color-board);
+  background-image: var(--tex-board);
+  background-size: 160px 160px;
+  color: var(--color-board-type);
+  box-shadow: 1px 0 0 oklch(var(--lit) / 0.08), 10px 0 26px -22px oklch(var(--deep) / 0.9);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-xs) var(--space-md);
+  border-bottom: var(--rule-hair) solid oklch(var(--lit) / 0.14);
+  min-width: 0;
+}
+.board-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 4px;
+  background-color: var(--color-board-type);
+  color: var(--color-board);
+}
+.board-mark .app-icon { width: 18px; height: 18px; stroke-width: 1.5; }
+.board-wordmark { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.board-name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-md);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-board-type);
+  white-space: nowrap;
+}
+.board-strap {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-board-muted);
+  white-space: nowrap;
+}
+
+/* ---- the index: each destination is a tab filed against the board ---- */
+.app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-height: 0;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-board-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.nav-item .app-icon { color: currentColor; opacity: 0.85; }
+.nav-item:hover {
+  color: var(--color-board-type);
+  background: oklch(var(--lit) / 0.07);
+}
+.nav-item.is-active {
+  color: var(--color-ink);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), 6px 5px 12px -8px oklch(var(--deep) / 0.8);
+  transform: translateX(10px);
+}
+.nav-item.is-active .app-icon { color: var(--color-accent-deep); opacity: 1; }
+.nav-index {
+  width: 2ch;
+  flex: none;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.62;
+}
+.nav-label { overflow: hidden; text-overflow: ellipsis; }
+
+.app-board.is-collapsed .board-head { justify-content: center; padding-inline: 0; }
+.app-board.is-collapsed .nav-item { justify-content: center; padding: 0; }
+.app-board.is-collapsed .nav-index { display: none; }
+.app-board.is-collapsed .nav-item.is-active { transform: none; }
+
+/* ---- the foot of the board: two small actions and the version, ruled off ---- */
+.board-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid oklch(var(--lit) / 0.14);
+}
+.board-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-board-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.board-action:hover { color: var(--color-board-type); background: oklch(var(--lit) / 0.07); }
+.board-action .app-icon { width: 16px; height: 16px; }
+.app-board.is-collapsed .board-action { justify-content: center; padding: 0; }
+.board-version {
+  padding: var(--space-2xs) var(--space-xs) 0;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: oklch(var(--lit) / 0.34);
+}
+
+/* ---- the canvas: letterhead, then the sheet you are working on ---- */
+.app-canvas {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--board-w);
+  display: flex;
+  flex-direction: column;
 }
 
 .app-header {
-  height: 60px;
-  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
   display: flex;
   align-items: center;
+  gap: var(--space-md);
+  min-height: 64px;
+  padding: 0 var(--space-xl);
   background: var(--app-header-bg);
-  border-bottom: 1px solid var(--app-border);
-  padding-right: 24px;
+  backdrop-filter: blur(6px);
+  border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-rule) 80%, transparent);
 }
 
-.header-brand {
-  width: 208px;
-  flex: none;
-  height: 100%;
-  display: flex;
+.drawer-toggle {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 18px;
-  border-right: 1px solid var(--app-border);
-  transition: width 0.2s ease;
-}
-
-.header-brand.is-collapsed {
-  width: 64px;
   justify-content: center;
-  padding: 0;
+  width: var(--hit-target);
+  height: var(--hit-target);
+  border: 0;
+  border-radius: var(--radius-input);
+  background-color: var(--color-cotton);
+  color: var(--color-ink);
+  cursor: pointer;
+  box-shadow: var(--edge-stock), var(--cast-stock);
 }
-
-.brand-mark {
-  width: 26px;
-  height: 26px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  background: var(--app-brand);
-  color: #ffffff;
-}
-
-.brand-mark .app-icon {
-  width: 16px;
-  height: 16px;
-  stroke-width: 2;
-}
-
-.brand-text {
-  font-size: 15px;
-  font-weight: 700;
-  white-space: nowrap;
-}
+.drawer-toggle:active { transform: translateY(1px); box-shadow: var(--shadow-key-press); }
 
 .header-breadcrumb {
-  margin-left: 20px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
+.header-breadcrumb :deep(.el-breadcrumb__item) { float: none; display: inline-flex; align-items: center; }
+.header-breadcrumb :deep(.el-breadcrumb__inner) { font-weight: 500; }
+.header-breadcrumb :deep(.el-breadcrumb__inner.is-link:hover) { color: var(--color-ink); }
 
 .header-right {
-  margin-left: auto;
   display: flex;
   align-items: center;
+  gap: var(--space-sm);
+  flex: none;
 }
 
-.user-menu {
-  position: relative;
+.header-clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  padding-right: var(--space-sm);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-outlier);
+  color: var(--color-ink-2);
 }
+.clock-time {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.clock-date {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.user-menu { position: relative; }
 
 .user-trigger {
-  min-width: 184px;
-  height: 44px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 12px 4px 6px;
+  gap: var(--space-xs);
+  min-height: 40px;
+  padding: var(--space-3xs) var(--space-2xs) var(--space-3xs) var(--space-3xs);
   border: 0;
-  border-radius: 24px;
-  background: var(--app-user-bg);
-  color: var(--app-text);
-  text-align: left;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-ink);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s ease;
+  text-align: left;
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
 }
-
 .user-trigger:hover,
 .user-trigger.is-open {
-  background: var(--app-user-bg-hover);
+  background-color: var(--color-paper-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
 }
 
 .user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
   flex: none;
-  display: grid;
-  place-items: center;
   border-radius: 50%;
-  background: var(--app-brand);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
+  background-color: var(--color-cotton);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  box-shadow: inset 0 0 0 1px var(--color-rule), 0 1px 2px -1px var(--cast-tint);
 }
 
-.user-meta {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
+.user-meta { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .user-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--app-text);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  max-width: 12ch;
 }
-
 .user-role {
-  font-size: 12px;
-  color: var(--app-text-muted);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
 }
-
 .user-chevron {
   width: 14px;
   height: 14px;
-  margin-left: auto;
-  color: var(--app-text-muted);
-  transition: transform 0.15s ease;
+  color: var(--color-muted);
+  transition: transform var(--dur-short) var(--ease-out);
 }
+.user-chevron.is-open { transform: rotate(180deg); }
 
-.user-chevron.is-open {
-  transform: rotate(180deg);
-}
-
+/* the dropdown is another slip of cotton laid on the desk */
 .user-dropdown {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + var(--space-xs));
   right: 0;
-  z-index: 30;
-  width: 280px;
-  padding: 8px;
-  border: 1px solid var(--app-border);
-  border-radius: 14px;
-  background: var(--app-surface);
-  box-shadow: 0 18px 44px rgba(16, 45, 60, 0.16);
+  z-index: var(--z-dropdown);
+  min-width: 220px;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+  animation: set-down var(--dur-short) var(--ease-out) both;
 }
-
-.dropdown-profile {
-  display: grid;
-  gap: 4px;
-  padding: 12px 12px 14px;
-}
-
+.dropdown-profile { display: flex; flex-direction: column; gap: 2px; padding: var(--space-xs) var(--space-sm); }
 .dropdown-name {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--app-text);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
 }
-
 .dropdown-subtitle {
-  font-size: 13px;
-  color: var(--app-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
 }
-
 .dropdown-divider {
   height: 1px;
-  margin: 0 4px;
-  background: var(--app-border);
+  margin: var(--space-2xs) 0;
+  background: var(--color-rule-soft);
 }
-
 .dropdown-item {
-  width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--app-text);
-  font-size: 14px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.dropdown-item:hover {
-  background: var(--app-surface-soft);
-}
-
-.dropdown-item.is-danger {
-  color: #e34b4b;
-}
-
-.dropdown-item.is-danger:hover {
-  background: rgba(227, 75, 75, 0.1);
-}
-
-.app-body {
-  flex: 1;
-  display: flex;
-  min-height: 0;
-}
-
-.app-aside {
-  width: 208px;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  background: var(--app-surface);
-  border-right: 1px solid var(--app-border);
-  transition: width 0.2s ease;
-}
-
-.app-aside.is-collapsed {
-  width: 64px;
-}
-
-.app-nav {
-  display: grid;
-  gap: 6px;
-  padding: 16px 10px;
-}
-
-.nav-item {
+  gap: var(--space-xs);
   width: 100%;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 var(--space-sm);
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: transparent;
-  color: var(--app-text-muted);
-  font-size: 14px;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
-
-.nav-item:hover {
-  background: var(--app-surface-soft);
-  color: var(--app-text);
-}
-
-.nav-item.is-active {
-  background: var(--app-brand-soft);
-  color: var(--app-brand);
-  font-weight: 600;
-}
-
-.app-aside.is-collapsed .nav-item {
-  justify-content: center;
-  padding: 0;
-}
-
-.app-aside.is-collapsed .nav-label {
-  display: none;
-}
-
-.aside-footer {
-  margin-top: auto;
-  display: grid;
-  gap: 4px;
-  padding: 10px;
-  border-top: 1px solid var(--app-border);
-}
+.dropdown-item:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.dropdown-item.is-danger { color: var(--color-error); }
+.dropdown-item.is-danger:hover { background: color-mix(in oklab, var(--color-error) 8%, var(--color-paper)); }
+.dropdown-item .app-icon { width: 18px; height: 18px; }
 
 .app-main {
   flex: 1;
   min-width: 0;
-  padding: 24px;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+  animation: fade-in var(--dur-mid) var(--ease-out) both;
 }
+/* a column flex parent turns `margin-inline: auto` into a shrink-to-fit cross size,
+   so the child needs a definite width or a wrapped page collapses to its content */
+.app-main > * { width: 100%; max-width: 1240px; margin-inline: auto; }
+/* the ledger is a whole sheet of stock, not a card that stops where the rows stop:
+   it takes the rest of the desk instead of leaving the canvas half empty */
+.app-main > :deep(.el-card) { flex: 1 1 auto; }
 
-/* 手机上的汉堡按钮，只在 isMobile 时渲染 */
-.drawer-toggle {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  margin-left: 6px;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--app-text);
-  cursor: pointer;
-}
-
-.drawer-toggle:active {
-  background: var(--app-surface-soft);
-}
-
-.drawer-toggle .app-icon {
-  width: 22px;
-  height: 22px;
-  stroke-width: 2;
-}
-
-/* 抽屉打开时压住正文的半透明遮罩，点一下关闭 */
 .aside-scrim {
   position: fixed;
   inset: 0;
-  z-index: 45;
-  background: rgba(11, 25, 28, 0.45);
+  z-index: calc(var(--z-sticky-nav) - 10);
+  background: color-mix(in oklab, var(--color-ink) 40%, transparent);
+  animation: fade-in var(--dur-short) var(--ease-out) both;
 }
 
-/*
- * 手机上的侧边栏 = 固定定位的抽屉。
- * 桌面那套 208px 常驻 + 收起 64px 的逻辑在手机上没意义，直接换成浮层。
- */
-.app-aside.is-drawer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  z-index: 50;
-  width: min(78vw, 280px);
-  padding-top: var(--app-safe-top, 0px);
-  padding-bottom: var(--app-safe-bottom, 0px);
-  transform: translateX(-100%);
-  transition: transform 0.22s ease;
-  box-shadow: 0 18px 44px rgba(16, 45, 60, 0.24);
+@media (max-width: 1180px) {
+  .clock-date { display: none; }
+  .app-shell { --board-w: 220px; }
+  .app-header { padding-inline: var(--space-lg); }
+  .app-main { padding-inline: var(--space-lg); }
 }
 
-.app-aside.is-drawer.is-open {
-  transform: translateX(0);
+@media (max-width: 900px) {
+  .app-shell { --board-w: 0px; }
+  .app-canvas { margin-left: 0; }
+  .app-header { min-height: 60px; padding-inline: var(--space-md); }
+  .app-main { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+
+  .app-board {
+    width: 272px;
+    transform: translateX(-102%);
+    transition: transform var(--dur-mid) var(--ease-out);
+    box-shadow: 1px 0 0 oklch(var(--lit) / 0.08), 18px 0 40px -20px oklch(var(--deep) / 0.9);
+    padding-top: calc(var(--space-lg) + var(--app-safe-top));
+  }
+  .app-board.is-drawer.is-open { transform: none; }
 }
 
-.app-aside.is-drawer .nav-item {
-  height: 46px;
-}
-
-@supports (height: 100svh) {
-  .app-shell {
-    min-height: 100svh;
-  }
-}
-
-@media (max-width: 899px) {
-  .app-header {
-    height: 56px;
-    padding-right: 10px;
-  }
-
-  .header-brand {
-    width: auto;
-    flex: 1;
-    min-width: 0;
-    padding: 0 4px;
-    border-right: 0;
-  }
-
-  .header-brand.is-collapsed {
-    width: auto;
-    justify-content: flex-start;
-  }
-
-  .brand-text {
-    font-size: 14px;
-  }
-
-  /* 手机上顶栏空间不够，面包屑反而占位，隐藏掉 */
-  .header-breadcrumb {
-    display: none;
-  }
-
-  .app-main {
-    padding: 12px;
-  }
-
-  .user-dropdown {
-    width: min(280px, calc(100vw - 24px));
-  }
-
-  .dropdown-item {
-    padding: 14px 12px;
-  }
-}
-
-@media (max-width: 720px) {
-  .user-trigger {
-    min-width: 0;
-  }
-
-  .user-meta {
-    display: none;
-  }
-
-  .app-main {
-    padding: 12px;
-  }
+@media (max-width: 560px) {
+  .header-clock { display: none; }
+  /* the name stays and the initials go: on a phone the avatar alone reads as a pair of clipped characters */
+  .user-avatar { display: none; }
+  .user-role { display: none; }
+  .user-trigger { padding-left: var(--space-sm); }
+  .user-name { max-width: 5em; }
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import axios from 'axios'
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import * as accountApi from '../api/account'
 import { useIsMobile } from '../composables/useIsMobile'
@@ -12,6 +12,7 @@ import type {
 import type { UserRole } from '../types/auth'
 
 const accounts = ref<AdminAccountVO[]>([])
+const accountTotal = computed(() => accounts.value.length)
 const loading = ref(false)
 const isMobile = useIsMobile()
 const loadError = ref('')
@@ -72,6 +73,13 @@ function errorMessage(error: unknown, fallback: string): string {
   }
   if (error instanceof Error && error.message) return error.message
   return fallback
+}
+
+function formatDateTimeShort(value: string): string {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return date.getFullYear() + '/' + pad(date.getMonth() + 1) + '/' + pad(date.getDate()) + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes())
 }
 
 function formatCreatedAt(value: string): string {
@@ -330,7 +338,16 @@ onMounted(loadAccounts)
     <template #header>
       <div class="account-header">
         <span>账号管理</span>
-        <el-button type="primary" @click="openCreateDialog">新建账号</el-button>
+        <div class="head-actions">
+          <span class="head-count">
+            <strong>{{ accountTotal }}</strong>
+            <span class="head-count-label">个账号</span>
+          </span>
+          <el-button type="primary" @click="openCreateDialog">
+          <svg class="app-icon" aria-hidden="true"><use href="#i-plus" /></svg>
+          新建账号
+          </el-button>
+        </div>
       </div>
     </template>
 
@@ -399,36 +416,36 @@ onMounted(loadAccounts)
       <template #empty>
         <el-empty description="暂无后台账号" />
       </template>
-      <el-table-column prop="id" label="账号编号" width="100" />
-      <el-table-column prop="username" label="用户名" min-width="140" />
-      <el-table-column label="昵称" min-width="140">
+      <el-table-column prop="id" label="账号编号" width="72" />
+      <el-table-column prop="username" label="用户名" min-width="116" />
+      <el-table-column label="昵称" min-width="116">
         <template #default="{ row }">{{ row.nickname || '未设置' }}</template>
       </el-table-column>
-      <el-table-column label="角色" width="120">
+      <el-table-column label="角色" width="88">
         <template #default="{ row }">
           <el-tag :type="row.role === 'ADMIN' ? 'warning' : 'info'">
             {{ roleLabel(row.role) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="启用状态" width="120">
+      <el-table-column label="启用状态" width="104">
         <template #default="{ row }">
           <el-tag :type="row.active ? 'success' : 'info'">
             {{ row.active ? '已启用' : '已停用' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="改密状态" width="120">
+      <el-table-column label="改密状态" width="104">
         <template #default="{ row }">
           <el-tag :type="row.mustChangePassword ? 'warning' : 'success'">
             {{ row.mustChangePassword ? '需改密' : '正常' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" min-width="180">
-        <template #default="{ row }">{{ formatCreatedAt(row.createdAt) }}</template>
+      <el-table-column label="创建时间" width="160">
+        <template #default="{ row }"><span class="cell-nowrap">{{ formatDateTimeShort(row.createdAt) }}</span></template>
       </el-table-column>
-      <el-table-column label="操作" width="320" fixed="right">
+      <el-table-column label="操作" width="232" fixed="right">
         <template #default="{ row }">
           <el-button link type="primary" @click="openNicknameDialog(row)">编辑昵称</el-button>
           <el-button link type="primary" @click="openResetDialog(row)">重置临时密码</el-button>
@@ -445,7 +462,7 @@ onMounted(loadAccounts)
 
   <el-dialog
     v-model="createDialogVisible"
-    width="min(900px, calc(100vw - 32px))"
+    width="min(900px, calc(100% - 32px))"
     destroy-on-close
     align-center
     class="account-create-dialog"
@@ -497,7 +514,7 @@ onMounted(loadAccounts)
         <div class="account-create-main">
           <section class="account-create-card">
             <header class="card-header">
-              <svg class="card-icon"><use href="#account-icon-key" /></svg>
+              <svg class="card-icon" aria-hidden="true"><use href="#account-icon-key" /></svg>
               <strong>账号凭证</strong>
             </header>
             <div class="field-label">用户名 <em>*</em></div>
@@ -520,7 +537,7 @@ onMounted(loadAccounts)
 
           <section class="account-create-card">
             <header class="card-header">
-              <svg class="card-icon"><use href="#account-icon-user" /></svg>
+              <svg class="card-icon" aria-hidden="true"><use href="#account-icon-user" /></svg>
               <strong>个人资料</strong>
             </header>
             <div class="field-label">角色</div>
@@ -541,7 +558,7 @@ onMounted(loadAccounts)
         <aside class="account-create-side">
           <section class="account-create-card security-card">
             <header class="card-header">
-              <svg class="card-icon"><use href="#account-icon-shield" /></svg>
+              <svg class="card-icon" aria-hidden="true"><use href="#account-icon-shield" /></svg>
               <strong>账号安全</strong>
               <span class="point-tag">3 条要点</span>
             </header>
@@ -554,18 +571,18 @@ onMounted(loadAccounts)
 
           <section class="account-create-card">
             <header class="card-header">
-              <svg class="card-icon"><use href="#account-icon-user" /></svg>
+              <svg class="card-icon" aria-hidden="true"><use href="#account-icon-user" /></svg>
               <strong>角色权限</strong>
             </header>
             <ul class="role-list">
               <li :class="{ 'is-current': createForm.role === 'ADMIN' }">
-                <strong>ADMIN</strong>
-                <span>管理员 · 全部权限</span>
+                <strong>Admin</strong>
+                <span>管理员，全部权限</span>
                 <em v-if="createForm.role === 'ADMIN'">当前</em>
               </li>
               <li :class="{ 'is-current': createForm.role === 'EDITOR' }">
-                <strong>EDITOR</strong>
-                <span>运营编辑 · 当前选择</span>
+                <strong>Editor</strong>
+                <span>运营编辑，当前选择</span>
                 <em v-if="createForm.role === 'EDITOR'">当前</em>
               </li>
             </ul>
@@ -705,7 +722,7 @@ onMounted(loadAccounts)
 }
 
 .account-alert {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .icon-sprite {
@@ -718,7 +735,7 @@ onMounted(loadAccounts)
 .account-create-header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm);
   width: 100%;
 }
 
@@ -728,9 +745,9 @@ onMounted(loadAccounts)
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--el-color-primary);
-  color: #ffffff;
+  color: var(--color-paper);
 }
 
 .account-create-icon svg {
@@ -745,7 +762,7 @@ onMounted(loadAccounts)
 
 .account-create-title {
   display: grid;
-  gap: 3px;
+  gap: var(--space-2xs);
 }
 
 .account-create-title strong {
@@ -774,35 +791,35 @@ onMounted(loadAccounts)
 
 .account-create-form {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .account-create-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-  gap: 16px;
+  gap: var(--space-md);
   align-items: start;
 }
 
 .account-create-main,
 .account-create-side {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
   min-width: 0;
 }
 
 .account-create-card {
-  padding: 18px;
+  padding: var(--space-lg);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--app-surface);
 }
 
 .card-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
   font-size: 14px;
   color: var(--app-text);
 }
@@ -820,15 +837,15 @@ onMounted(loadAccounts)
 
 .point-tag {
   margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 10px;
+  padding: var(--space-3xs) 8px;
+  border-radius: var(--radius-card);
   background: var(--app-brand-soft);
   color: var(--el-color-primary);
   font-size: 11px;
 }
 
 .field-label {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-xs);
   font-size: 13px;
   color: var(--app-text);
 }
@@ -840,7 +857,7 @@ onMounted(loadAccounts)
 
 .password-label,
 .nickname-label {
-  margin-top: 16px;
+  margin-top: var(--space-md);
 }
 
 .role-select {
@@ -853,9 +870,9 @@ onMounted(loadAccounts)
 
 .security-list {
   display: grid;
-  gap: 10px;
+  gap: var(--space-sm);
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--space-lg);
   color: var(--app-text-muted);
   font-size: 12px;
   line-height: 1.6;
@@ -867,7 +884,7 @@ onMounted(loadAccounts)
 
 .role-list {
   display: grid;
-  gap: 8px;
+  gap: var(--space-xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -876,10 +893,10 @@ onMounted(loadAccounts)
 .role-list li {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--space-xs);
+  padding: var(--space-sm) 12px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   background: var(--app-surface-soft);
   color: var(--app-text-muted);
   font-size: 12px;
@@ -907,13 +924,13 @@ onMounted(loadAccounts)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-sm);
 }
 
 .footer-note {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs);
   color: var(--app-text-muted);
   font-size: 12px;
 }
@@ -921,21 +938,21 @@ onMounted(loadAccounts)
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 
 /* ---------- 手机端卡片列表 ---------- */
 .account-cards {
   display: grid;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .account-mobile-card {
   display: grid;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--app-surface);
 }
 
@@ -943,13 +960,13 @@ onMounted(loadAccounts)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .card-title {
   display: grid;
   flex: 1;
-  gap: 3px;
+  gap: var(--space-2xs);
   min-width: 0;
 }
 
@@ -972,7 +989,7 @@ onMounted(loadAccounts)
 .card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-xs);
 }
 
 .card-meta {
@@ -983,8 +1000,8 @@ onMounted(loadAccounts)
 .card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
-  padding-top: 6px;
+  gap: var(--space-3xs);
+  padding-top: var(--space-xs);
   border-top: 1px dashed var(--app-border);
 }
 
@@ -998,6 +1015,100 @@ onMounted(loadAccounts)
     align-items: stretch;
   }
 }
+@media (prefers-reduced-motion: reduce) { :host { transition-duration: 0.01ms; } }
+
+
+/* ---- Dose: a record is a paper label; the page is the tray ---- */
+.category-card {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-lg);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.account-mobile-card {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-xl);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.contact-mobile-card {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-lg);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.member-card {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  background-size: var(--grain-size);
+  padding-left: var(--space-md);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.category-card::before,
+.account-mobile-card::before,
+.contact-mobile-card::before,
+.category-card:active,
+.account-mobile-card:active,
+.contact-mobile-card:active,
+.member-card:active { transform: scale(0.995); }
+
+.category-card.is-child { border-left: var(--rule-hair) dashed var(--color-rule); margin-left: var(--space-md); }
+.category-card.is-child::before { display: none; }
+
+.card-head { display: flex; align-items: center; gap: var(--space-xs); }
+.card-meta,
+.card-sub {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.card-actions {
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) dashed var(--color-rule);
+}
+
+
+.category-tree-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.contact-qr-preview,
+.card-qr {
+  border-radius: var(--radius-input);
+  box-shadow: 0 0 0 1px var(--color-rule);
+}
+
 </style>
 
 <style>
@@ -1005,7 +1116,7 @@ onMounted(loadAccounts)
 .account-create-dialog .el-dialog__body {
   max-height: calc(100vh - 180px);
   overflow: auto;
-  padding-top: 8px;
+  padding-top: var(--space-xs);
 }
 
 @media (max-width: 760px) {

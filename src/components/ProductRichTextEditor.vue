@@ -139,21 +139,21 @@ defineExpose({ insertMedia })
 .editor-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
 }
 
 .rich-text-content {
   min-height: 180px;
-  padding: 10px 12px;
-  border: 1px solid #dcdfe6;
-  border-radius: 4px;
-  outline-color: #409eff;
+  padding: var(--space-sm) 12px;
+  border: 1px solid var(--color-rule-soft);
+  border-radius: var(--radius-card);
+  outline-color: var(--color-accent);
   line-height: 1.6;
 }
 
 .rich-text-content:focus {
-  border-color: #409eff;
+  border-color: var(--color-accent);
 }
 
 /*
@@ -163,9 +163,9 @@ defineExpose({ insertMedia })
 @media (max-width: 899px) {
   .editor-toolbar {
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: var(--space-2xs);
     overflow-x: auto;
-    padding-bottom: 6px;
+    padding-bottom: var(--space-xs);
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -177,7 +177,7 @@ defineExpose({ insertMedia })
   .editor-toolbar .el-button {
     flex: none;
     min-height: 40px;
-    padding: 0 10px;
+    padding: 0 var(--space-sm);
     font-size: 13px;
   }
 
@@ -187,4 +187,6 @@ defineExpose({ insertMedia })
     font-size: 16px;
   }
 }
+@media (prefers-reduced-motion: reduce) { :host { transition-duration: 0.01ms; } }
+
 </style>
