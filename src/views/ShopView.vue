@@ -177,9 +177,19 @@ onMounted(loadAll)
   border-bottom: 0;
 }
 .shop-form :deep(.el-form-item:last-child .el-form-item__content) { justify-content: flex-end; }
-.shop-form :deep(.el-input__wrapper) { background: transparent; border-radius: 0; padding-left: 0; box-shadow: inset 0 -1px 0 var(--color-field-edge); }
-.shop-form :deep(.el-input__wrapper:hover) { background: color-mix(in oklab, var(--color-paper-2) 70%, transparent); box-shadow: inset 0 -2px 0 var(--color-ink-2); }
-.shop-form :deep(.el-input__wrapper.is-focus) { background: color-mix(in oklab, var(--color-paper-2) 90%, transparent); box-shadow: inset 0 -2px 0 var(--color-accent-deep); }
+/* 字段输入只显示下方的选定直线，不画任何输入方框 */
+.shop-form :deep(.el-input__wrapper),
+.shop-form :deep(.el-input__wrapper:hover),
+.shop-form :deep(.el-input__wrapper.is-focus),
+.shop-form :deep(.el-input.is-error .el-input__wrapper) {
+  background: transparent;
+  border-radius: 0;
+  padding-left: 0;
+  box-shadow: inset 0 -1px 0 var(--color-field-edge);
+}
+.shop-form :deep(.el-input__wrapper.is-focus) { box-shadow: inset 0 -2px 0 var(--color-accent-deep); }
+.shop-form :deep(.el-input__wrapper:focus-visible),
+.shop-form :deep(.el-input__inner:focus-visible) { outline: none; }
 .shop-form :deep(.el-input__inner) { font-size: var(--text-md); }
 
 @media (max-width: 640px) {

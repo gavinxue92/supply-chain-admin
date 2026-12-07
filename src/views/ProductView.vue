@@ -819,6 +819,15 @@ onMounted(() => {
 .product-filter-search { max-width: 320px; }
 .product-filter-select { width: 180px; }
 .product-filter-search :deep(.el-input__prefix) { color: var(--color-muted); }
+/* 搜索框只保留光标，内层不再画出独立方框 */
+.product-filter-search :deep(.el-input__wrapper),
+.product-filter-search :deep(.el-input__wrapper:hover),
+.product-filter-search :deep(.el-input__wrapper.is-focus) {
+  background: transparent;
+  box-shadow: none;
+}
+.product-filter-search :deep(.el-input__wrapper:focus-visible) { outline: none; }
+.product-filter-search :deep(.el-input__inner:focus-visible) { outline: none; }
 
 /* thumbnails: a photo in a paper mount */
 .product-thumbnail,

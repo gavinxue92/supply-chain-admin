@@ -22,6 +22,7 @@ const docketRows = computed(() => [
 ])
 
 async function submit() {
+  if (loading.value) return
   if (!form.username || !form.password) {
     ElMessage.warning('请输入企业账号和密码')
     return
@@ -129,6 +130,7 @@ function openHelp() {
                 aria-label="企业账号"
                 autocomplete="username"
                 size="large"
+                @keyup.enter="submit"
               />
             </el-form-item>
             <el-form-item>
@@ -140,9 +142,10 @@ function openHelp() {
                 autocomplete="current-password"
                 show-password
                 size="large"
+                @keyup.enter="submit"
               />
             </el-form-item>
-            <el-button class="login-button" type="primary" size="large" :loading="loading" @click="submit">
+            <el-button class="login-button" type="primary" native-type="submit" size="large" :loading="loading">
               登录
             </el-button>
           </el-form>
