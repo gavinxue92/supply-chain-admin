@@ -421,7 +421,7 @@ onMounted(loadAccounts)
       <el-table-column label="昵称" min-width="116">
         <template #default="{ row }">{{ row.nickname || '未设置' }}</template>
       </el-table-column>
-      <el-table-column label="角色" width="88">
+      <el-table-column label="角色" width="100">
         <template #default="{ row }">
           <el-tag :type="row.role === 'ADMIN' ? 'warning' : 'info'">
             {{ roleLabel(row.role) }}
@@ -445,7 +445,7 @@ onMounted(loadAccounts)
       <el-table-column label="创建时间" width="160">
         <template #default="{ row }"><span class="cell-nowrap">{{ formatDateTimeShort(row.createdAt) }}</span></template>
       </el-table-column>
-      <el-table-column label="操作" width="232" fixed="right">
+      <el-table-column label="操作" width="250" fixed="right">
         <template #default="{ row }">
           <el-button link type="primary" @click="openNicknameDialog(row)">编辑昵称</el-button>
           <el-button link type="primary" @click="openResetDialog(row)">重置临时密码</el-button>
@@ -865,7 +865,7 @@ onMounted(loadAccounts)
 }
 
 .security-card {
-  background: linear-gradient(180deg, var(--app-brand-soft), var(--app-surface));
+  background: var(--color-surface-soft);
 }
 
 .security-list {
@@ -1002,7 +1002,7 @@ onMounted(loadAccounts)
   flex-wrap: wrap;
   gap: var(--space-3xs);
   padding-top: var(--space-xs);
-  border-top: 1px dashed var(--app-border);
+  border-top: 1px solid var(--app-border);
 }
 
 @media (max-width: 760px) {
@@ -1022,46 +1022,38 @@ onMounted(loadAccounts)
 .category-card {
   position: relative;
   border: 0;
-  border-radius: var(--radius-stock);
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-lg);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .account-mobile-card {
   position: relative;
   border: 0;
-  border-radius: 12px;
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-xl);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .contact-mobile-card {
   position: relative;
   border: 0;
-  border-radius: var(--radius-stock);
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-lg);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .member-card {
   position: relative;
   border: 0;
-  border-radius: 12px;
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-md);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .category-card::before,
 .account-mobile-card::before,
@@ -1071,7 +1063,7 @@ onMounted(loadAccounts)
 .contact-mobile-card:active,
 .member-card:active { transform: scale(0.995); }
 
-.category-card.is-child { border-left: var(--rule-hair) dashed var(--color-rule); margin-left: var(--space-md); }
+.category-card.is-child { border-left: var(--rule-hair) solid var(--color-rule); margin-left: var(--space-md); }
 .category-card.is-child::before { display: none; }
 
 .card-head { display: flex; align-items: center; gap: var(--space-xs); }
@@ -1083,7 +1075,7 @@ onMounted(loadAccounts)
 }
 .card-actions {
   padding-top: var(--space-xs);
-  border-top: var(--rule-hair) dashed var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 

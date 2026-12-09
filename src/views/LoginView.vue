@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '../stores/auth'
@@ -10,16 +10,22 @@ const loading = ref(false)
 const form = reactive({ username: '', password: '' })
 
 const today = new Date()
-const docketDate = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(
+const dayLabel = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(
   today.getDate(),
 ).padStart(2, '0')}`
 
-const docketRows = computed(() => [
-  { label: '产品台账', value: '主图 / 规格 / 上下架' },
-  { label: '分类层级', value: '一级 / 二级 / 排序' },
-  { label: '客服配置', value: '二维码 / 联系方式' },
-  { label: '账号与会员', value: '角色 / 状态 / 等级' },
-])
+/** 台账窗口里露出的三行：产品、分类归属、库存水位 */
+const ledgerRows = [
+  { sku: 'SKU-1042', name: '红富士苹果 · 一级', state: '已上架', price: '12.80' },
+  { sku: 'SKU-0871', name: '黑猪五花 · 冷鲜', state: '已上架', price: '68.00' },
+  { sku: 'SKU-1156', name: '有机菜心 · 当日', state: '草稿', price: '9.90' },
+]
+
+const ledgerFacts = [
+  { key: 'products', value: '128' },
+  { key: 'categories', value: '12' },
+  { key: 'members', value: '46' },
+]
 
 async function submit() {
   if (loading.value) return
@@ -52,14 +58,17 @@ function openHelp() {
     <header class="login-header">
       <div class="brand-lockup">
         <span class="brand-mark" aria-hidden="true">
-          <svg class="app-icon"><use href="#i-leaf" /></svg>
+          <svg class="brand-spike" viewBox="0 0 24 24">
+            <path d="M12 2.6v18.8M2.6 12h18.8M5.4 5.4l13.2 13.2M18.6 5.4 5.4 18.6" />
+          </svg>
         </span>
         <span class="brand-copy">
           <span class="brand-title">食材供应链管理平台</span>
-          <span class="brand-mono">supply chain / 2026</span>
+          <span class="brand-mono">SUPPLY CHAIN · 2026</span>
         </span>
       </div>
       <nav class="header-actions">
+        <span class="header-meta" aria-hidden="true">运营管理端</span>
         <button type="button" class="header-link" @click="openHelp">帮助中心</button>
       </nav>
     </header>
@@ -67,60 +76,56 @@ function openHelp() {
     <main class="login-main">
       <section class="login-showcase" aria-label="平台覆盖的台账">
         <div class="showcase-head">
-          <h2 class="showcase-title">把每一笔进出，<br />签在同一张纸上。</h2>
+          <h2 class="showcase-title">把每一笔进出，签在同一张纸上。</h2>
           <p class="showcase-lead">
-            四条业务线共用一张台账。改动落在纸面上，写清谁改的、什么时候改的。
+            产品、分类、客服、会员共用一处记录。改动落在账上，写清谁改的、什么时候改的。
           </p>
         </div>
 
-        <div class="desk-set" aria-hidden="true">
-          <div class="envelope">
-            <span class="envelope-window">
-              <span class="envelope-to">供应链运营管理端</span>
-              <span class="envelope-note">仅限授权账号</span>
-            </span>
-            <svg class="envelope-flap" viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
-              <path d="M0 2 L200 92 L400 2" stroke="var(--color-rule)" stroke-width="1.5" />
+        <p class="login-subtitle visually-hidden">平台覆盖 {{ ['供应商管理', '采购订单', '库存质检', '配送追踪'].join(' · ') }} 四条业务线</p>
+
+        <div class="ledger-window" aria-hidden="true">
+          <div class="ledger-head">
+            <span class="ledger-title">ledger</span>
+            <span class="ledger-date">{{ dayLabel }}</span>
+            <svg class="ledger-spark" viewBox="0 0 96 24" fill="none" preserveAspectRatio="none">
+              <path
+                d="M1 18 L14 15 L26 17 L38 10 L50 12 L62 6 L74 9 L86 4 L95 6"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
+            <span class="ledger-pill">今日 +3</span>
           </div>
 
-          <article class="docket">
-            <header class="docket-head">
-              <span class="docket-title">产品入库单</span>
-              <span class="docket-no">SC · {{ docketDate }}</span>
-            </header>
-            <ul class="docket-rows">
-              <li v-for="row in docketRows" :key="row.label">
-                <span class="docket-key">{{ row.label }}</span>
-                <span class="docket-value">{{ row.value }}</span>
-              </li>
-            </ul>
-            <footer class="docket-foot">
-              <span class="docket-sign">经办 <b>admin</b></span>
-              <span class="docket-sign">复核 <b>待签</b></span>
-            </footer>
-            <span class="pressed-mark docket-press">
-              已核
-              <span class="pressed-sub">08:00</span>
-            </span>
-          </article>
+          <ul class="ledger-rows">
+            <li v-for="row in ledgerRows" :key="row.sku">
+              <span class="row-sku">{{ row.sku }}</span>
+              <span class="row-name">{{ row.name }}</span>
+              <span class="row-state" :class="{ 'is-live': row.state === '已上架' }">
+                <span class="row-dot" aria-hidden="true"></span>{{ row.state }}
+              </span>
+              <span class="row-price">¥ {{ row.price }}</span>
+            </li>
+          </ul>
 
-          <div class="reply-card">
-            <span class="reply-line">密码由总部统一下发</span>
-            <span class="reply-mono">access · tier 2</span>
+          <div class="ledger-foot">
+            <span v-for="fact in ledgerFacts" :key="fact.key" class="ledger-fact">
+              <span class="fact-v">{{ fact.value }}</span>
+              <span class="fact-k">{{ fact.key }}</span>
+            </span>
+            <span class="ledger-stamp">最后改动 08:00</span>
           </div>
         </div>
       </section>
 
       <section class="login-panel">
         <div class="login-sheet">
-          <div class="sheet-head">
-            <span class="sheet-code">acct / 登录</span>
-            <span class="sheet-rule" aria-hidden="true"></span>
-          </div>
-
+          <span class="sheet-caption">运营管理端</span>
           <h1 class="login-title">账号登录</h1>
-          <p class="login-subtitle visually-hidden">平台覆盖 {{ ['供应商管理', '采购订单', '库存质检', '配送追踪'].join(' · ') }} 四条业务线</p>
+          <p class="sheet-lead">用总部下发的企业账号进入运营管理端。</p>
 
           <el-form class="login-form" @submit.prevent="submit">
             <el-form-item>
@@ -152,7 +157,7 @@ function openHelp() {
 
           <div class="sheet-foot">
             <p class="login-hint">首次登录请修改初始密码</p>
-            <span class="sheet-stub">supply chain · access</span>
+            <span class="sheet-stub">v2.1.0</span>
           </div>
         </div>
       </section>
@@ -165,22 +170,23 @@ function openHelp() {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: transparent;
-  color: var(--color-ink);
+  background: var(--color-canvas);
+  color: var(--color-body);
 }
 
-/* ---- the letterhead: type on the desk, one rule under it ---- */
+/* ---- the letterhead: a cream bar with one hairline under it ---- */
 .login-header {
-  min-height: 84px;
+  min-height: 76px;
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   padding: 0 var(--space-xl);
-  border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-rule) 70%, transparent);
+  border-bottom: var(--rule-hair) solid var(--color-hairline);
 }
-.brand-lockup { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+/* the mark is ink on a cream tile, so it never inverts */
 .brand-mark {
   display: inline-flex;
   align-items: center;
@@ -188,52 +194,65 @@ function openHelp() {
   width: 34px;
   height: 34px;
   flex: none;
-  border-radius: 4px;
-  background-color: var(--color-board);
-  color: var(--color-board-type);
-  box-shadow: var(--cast-stock);
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  box-shadow: var(--edge-hair);
 }
-.brand-mark .app-icon { width: 17px; height: 17px; stroke-width: 1.5; }
-.brand-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-spike {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+.brand-copy { display: flex; flex-direction: column; gap: var(--space-3xs); min-width: 0; }
 .brand-title {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: var(--text-sm);
-  letter-spacing: var(--tracking-display);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
   color: var(--color-ink);
   white-space: nowrap;
 }
 .brand-mono {
   font-family: var(--font-outlier);
-  font-size: var(--text-xs);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
   color: var(--color-muted);
   white-space: nowrap;
 }
-.header-actions { display: flex; align-items: center; }
+.header-actions { display: flex; align-items: center; gap: var(--space-md); }
+.header-meta {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+}
 .header-link {
   min-height: var(--hit-target);
-  padding: 0 var(--space-xs);
+  padding: 0 var(--space-2xs);
   border: 0;
-  border-radius: var(--radius-input);
+  border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-ink-2);
+  color: var(--color-body-strong);
   font-family: var(--font-body);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   cursor: pointer;
   transition: color var(--dur-short) var(--ease-out);
 }
-.header-link:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.22em; }
+.header-link:hover { color: var(--color-coral-active); }
 
-/* ---- the desk: the story on the left, the login sheet on the right ---- */
+/* ---- the page: the story on the left, the sign-in sheet on the right ---- */
 .login-main {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: var(--space-2xl);
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--container);
   margin-inline: auto;
   padding: var(--space-xl) var(--space-xl) var(--space-2xl);
 }
@@ -241,242 +260,181 @@ function openHelp() {
 .login-showcase {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
   min-width: 0;
 }
-.showcase-head { display: flex; flex-direction: column; gap: var(--space-md); }
+.showcase-head { display: flex; flex-direction: column; gap: var(--space-sm); }
 .showcase-title {
-  max-width: none;
+  max-width: 18ch;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: var(--text-display-xl);
-  line-height: 1.02;
-  letter-spacing: -0.032em;
+  font-size: clamp(2.25rem, 3.6vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
   color: var(--color-ink);
-  animation: set-down var(--dur-slow) var(--ease-spring) both;
-  animation-delay: 40ms;
+  text-wrap: balance;
+  animation: rise var(--dur-slow) var(--ease-out) both;
 }
 .showcase-lead {
-  max-width: 36ch;
-  color: var(--color-ink-2);
-  font-size: var(--text-sm);
-  line-height: 1.65;
-  animation: set-down var(--dur-slow) var(--ease-spring) both;
-  animation-delay: 120ms;
+  max-width: 520px;
+  color: var(--color-body);
+  font-size: var(--text-md);
+  line-height: 1.7;
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: 60ms;
 }
 
-/* ---- the paperwork: a docket laid over an envelope and a reply card ---- */
-.desk-set {
-  position: relative;
+/* ---- the ledger window: real product chrome, dark on cream ---- */
+.ledger-window {
   width: 100%;
   max-width: 560px;
-  aspect-ratio: 5 / 3.75;
-  animation: fade-in var(--dur-slow) var(--ease-out) both;
-  animation-delay: 180ms;
+  padding: var(--space-md);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
+  box-shadow: var(--shadow-window);
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: 120ms;
 }
-
-.envelope {
-  position: absolute;
-  left: 0;
-  bottom: 10%;
-  width: 72%;
-  height: 38%;
-  z-index: 1;
-  border-radius: 3px;
-  background-color: var(--color-paper-2);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transform: rotate(-2.4deg);
-}
-.envelope-window {
-  position: absolute;
-  left: 10%;
-  bottom: 22%;
+.ledger-head {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 58%;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: 2px;
-  background: color-mix(in oklab, var(--color-paper-3) 70%, var(--color-paper));
-  box-shadow: inset 0 0 0 1px oklch(var(--shade) / 0.16);
-}
-.envelope-to {
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--color-ink-2);
-  white-space: nowrap;
-}
-.envelope-note {
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-.envelope-flap {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: 62%;
-  opacity: 0.9;
-}
-
-.docket {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 72%;
-  z-index: 2;
-  padding: var(--space-md) var(--space-md) var(--space-lg);
-  border-radius: 3px;
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  box-shadow: var(--edge-stock), var(--cast-stock-lift);
-  transform: rotate(1.1deg);
-}
-.docket-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-xs);
+  align-items: center;
+  gap: var(--space-2xs);
   padding-bottom: var(--space-xs);
-  border-bottom: var(--rule-hair) solid var(--color-ink);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-on-dark) 12%, transparent);
 }
-.docket-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-sm);
-  color: var(--color-ink);
-  white-space: nowrap;
-}
-.docket-no {
+.ledger-title {
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-on-dark-soft);
+}
+.ledger-date {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: color-mix(in oklab, var(--color-on-dark-soft) 78%, transparent);
+}
+.ledger-spark {
+  width: 72px;
+  height: 20px;
+  margin-left: auto;
+  color: color-mix(in oklab, var(--color-teal) 82%, var(--color-on-dark));
+}
+.ledger-pill {
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-coral);
+  color: var(--color-coral-ink);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
   white-space: nowrap;
 }
-.docket-rows {
-  list-style: none;
-  margin: var(--space-2xs) 0 0;
-  padding: 0;
+
+.ledger-rows { list-style: none; margin: 0; padding: 0; }
+.ledger-rows li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 84px 76px;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-on-dark) 9%, transparent);
 }
-.docket-rows li {
+.row-sku {
+  font-family: var(--font-outlier);
+  font-size: 0.6875rem;
+  color: color-mix(in oklab, var(--color-on-dark-soft) 72%, transparent);
+}
+.row-name {
+  font-size: var(--text-xs);
+  color: var(--color-on-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: 0.6875rem;
+  color: var(--color-on-dark-soft);
+  white-space: nowrap;
+}
+.row-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--color-on-dark-soft) 70%, transparent);
+}
+.row-state.is-live { color: color-mix(in oklab, var(--color-success) 72%, var(--color-on-dark)); }
+.row-state.is-live .row-dot { background: var(--color-success); }
+.row-price {
+  justify-self: end;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-foot {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  padding: var(--space-xs) 0;
-  border-bottom: var(--rule-hair) solid var(--color-rule-soft);
-}
-.docket-key {
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--color-ink-2);
-  white-space: nowrap;
-}
-.docket-value {
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-.docket-foot {
-  display: flex;
   gap: var(--space-md);
-  margin-top: var(--space-sm);
-  padding-top: var(--space-xs);
-  border-top: var(--rule-hair) dashed var(--color-rule);
+  padding-top: var(--space-sm);
 }
-.docket-sign {
+.ledger-fact { display: inline-flex; align-items: baseline; gap: var(--space-2xs); }
+.fact-v {
   font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
+  font-size: var(--text-sm);
+  color: var(--color-on-dark);
+  font-variant-numeric: tabular-nums;
 }
-.docket-sign b { font-weight: 500; color: var(--color-ink-2); }
-/* the stamp lands on the docket, not off its edge */
-.docket-press {
-  position: absolute;
-  right: var(--space-md);
-  bottom: var(--space-2xs);
-  padding: var(--space-2xs) var(--space-sm);
-  background: transparent;
-  font-size: var(--text-md);
+.fact-k {
+  font-family: var(--font-outlier);
+  font-size: 0.6875rem;
+  color: color-mix(in oklab, var(--color-on-dark-soft) 76%, transparent);
+}
+.ledger-stamp {
+  margin-left: auto;
+  font-family: var(--font-outlier);
+  font-size: 0.6875rem;
+  color: color-mix(in oklab, var(--color-on-dark-soft) 72%, transparent);
 }
 
-.reply-card {
-  position: absolute;
-  left: 40%;
-  bottom: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: 2px;
-  background-color: var(--color-paper-3);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transform: rotate(2.6deg);
-}
-.reply-line {
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--color-ink-2);
-  white-space: nowrap;
-}
-.reply-mono {
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-
-/* ---- the login sheet: the one page you sign to get in ---- */
+/* ---- the sign-in sheet: cream, hairline, generous padding ---- */
 .login-panel { display: flex; justify-content: flex-end; min-width: 0; }
 .login-sheet {
   width: 100%;
   max-width: 420px;
   padding: var(--space-xl);
-  border-radius: var(--radius-stock);
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  box-shadow: var(--edge-stock), var(--cast-stock-lift);
-  animation: set-down var(--dur-slow) var(--ease-spring) both;
-  animation-delay: 100ms;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-canvas);
+  box-shadow: var(--edge-hair);
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: 80ms;
 }
-.sheet-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-lg);
-}
-.sheet-code {
-  font-family: var(--font-outlier);
+.sheet-caption {
+  font-family: var(--font-body);
   font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
   color: var(--color-muted);
-  white-space: nowrap;
-}
-.sheet-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--color-rule);
 }
 .login-title {
+  margin-top: var(--space-xs);
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-size: var(--text-2xl);
   letter-spacing: var(--tracking-display);
-  line-height: 1.05;
+  line-height: 1.1;
   color: var(--color-ink);
+}
+.sheet-lead {
+  margin-top: var(--space-2xs);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
 }
 
 .login-form { margin-top: var(--space-lg); }
-.login-form :deep(.el-form-item) { margin-bottom: var(--space-sm); }
+.login-form :deep(.el-form-item) { margin-bottom: var(--space-xs); }
 .login-form :deep(.el-input__wrapper) { min-height: 48px; padding: 0 var(--space-sm); }
 .login-form :deep(.el-input__inner) { font-size: var(--text-md); }
 
@@ -484,20 +442,21 @@ function openHelp() {
   width: 100%;
   height: 48px;
   min-height: 48px;
-  margin-top: var(--space-xs);
+  margin-top: var(--space-2xs);
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   font-size: var(--text-md);
+  border-radius: var(--radius-md);
 }
 
 .sheet-foot {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-sm);
+  gap: var(--space-2xs);
   margin-top: var(--space-lg);
   padding-top: var(--space-sm);
-  border-top: var(--rule-hair) dashed var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-hairline);
 }
 .login-hint {
   font-family: var(--font-body);
@@ -507,34 +466,29 @@ function openHelp() {
 }
 .sheet-stub {
   font-family: var(--font-outlier);
-  font-size: var(--text-xs);
+  font-size: 0.6875rem;
   color: var(--color-muted);
   white-space: nowrap;
 }
 
 @media (max-width: 1080px) {
-  .login-main { grid-template-columns: 1fr; gap: var(--space-xl); padding-top: var(--space-lg); }
-  .login-showcase { gap: var(--space-lg); }
-  .desk-set { max-width: 520px; }
+  .login-main { grid-template-columns: 1fr; gap: var(--space-lg); padding-top: var(--space-lg); }
+  .login-showcase { gap: var(--space-md); }
+  .ledger-window { max-width: 560px; }
   .login-panel { justify-content: flex-start; }
   .login-sheet { max-width: 520px; }
 }
 
 @media (max-width: 640px) {
-  .login-header { min-height: 64px; padding: 0 var(--space-md); }
-  .brand-mono { display: none; }
-  .login-main { padding: var(--space-lg) var(--space-md) var(--space-xl); gap: var(--space-lg); }
-  .showcase-title { font-size: 2.1rem; }
-  /* on a phone only the docket comes along: it lies flat, in the flow */
-  .desk-set { aspect-ratio: auto; max-width: none; }
-  .envelope, .reply-card { display: none; }
-  .docket {
-    position: static;
-    width: 100%;
-    transform: none;
-    box-shadow: var(--edge-stock), var(--cast-stock);
-  }
-  .docket-press { position: static; margin-top: var(--space-sm); }
-  .login-sheet { padding: var(--space-lg); }
+  .login-header { min-height: 64px; padding: 0 var(--space-sm); }
+  .brand-mono, .header-meta { display: none; }
+  .login-main { padding: var(--space-md) var(--space-sm) var(--space-xl); gap: var(--space-md); }
+  .showcase-title { font-size: 2rem; }
+  .ledger-window { padding: var(--space-sm); border-radius: var(--radius-lg); }
+  .ledger-rows li { grid-template-columns: 64px minmax(0, 1fr) 76px; }
+  .row-price { display: none; }
+  .ledger-foot { flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); }
+  .ledger-stamp { margin-left: 0; }
+  .login-sheet { padding: var(--space-md); }
 }
 </style>

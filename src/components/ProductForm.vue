@@ -629,9 +629,9 @@ function submit() {
 }
 
 .progress-card {
-  background: var(--color-paper-2);
-  border-color: var(--color-rule);
-  box-shadow: var(--press-groove);
+  background: var(--color-surface-soft);
+  border-color: var(--color-hairline);
+  box-shadow: var(--edge-hair);
 }
 
 .progress-summary {

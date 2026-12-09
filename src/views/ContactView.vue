@@ -761,7 +761,7 @@ onMounted(loadAll)
 .contact-card + .contact-card {
   margin-top: var(--space-xl);
   padding-top: var(--space-lg);
-  border-top: var(--rule-hair) dashed var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 .card-header {
@@ -823,7 +823,7 @@ onMounted(loadAll)
 }
 
 .requirement-card {
-  background: linear-gradient(180deg, var(--app-brand-soft), var(--app-surface));
+  background: var(--color-surface-soft);
 }
 
 .requirement-list {
@@ -972,7 +972,7 @@ onMounted(loadAll)
   flex-wrap: wrap;
   gap: var(--space-3xs);
   padding-top: var(--space-xs);
-  border-top: 1px dashed var(--app-border);
+  border-top: 1px solid var(--app-border);
 }
 
 @media (max-width: 760px) {
@@ -1009,50 +1009,42 @@ onMounted(loadAll)
 @media (prefers-reduced-motion: reduce) { :host { transition-duration: 0.01ms; } }
 
 
-/* ---- Dose: a record is a paper label; the page is the tray ---- */
+/* ---- a record is a cream slip with one hairline; the page is the canvas ---- */
 .category-card {
   position: relative;
   border: 0;
-  border-radius: var(--radius-stock);
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-lg);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .account-mobile-card {
   position: relative;
   border: 0;
-  border-radius: 12px;
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-xl);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .contact-mobile-card {
   position: relative;
   border: 0;
-  border-radius: var(--radius-stock);
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-lg);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .member-card {
   position: relative;
   border: 0;
-  border-radius: 12px;
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  padding-left: var(--space-md);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  padding: var(--space-sm);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .category-card::before,
 .account-mobile-card::before,
@@ -1062,7 +1054,7 @@ onMounted(loadAll)
 .contact-mobile-card:active,
 .member-card:active { transform: scale(0.995); }
 
-.category-card.is-child { border-left: var(--rule-hair) dashed var(--color-rule); margin-left: var(--space-md); }
+.category-card.is-child { border-left: var(--rule-hair) solid var(--color-rule); margin-left: var(--space-md); }
 .category-card.is-child::before { display: none; }
 
 .card-head { display: flex; align-items: center; gap: var(--space-xs); }
@@ -1074,7 +1066,7 @@ onMounted(loadAll)
 }
 .card-actions {
   padding-top: var(--space-xs);
-  border-top: var(--rule-hair) dashed var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 

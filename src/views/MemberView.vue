@@ -192,17 +192,15 @@ onMounted(load)
   justify-content: space-between;
 }
 
-/* phone: each member is a slip of cotton with its own ruled lines */
-.member-cards { display: grid; gap: var(--space-sm); }
+/* phone: each member is a cream slip with its own hairline rules */
+.member-cards { display: grid; gap: var(--space-xs); }
 .member-card {
   display: grid;
   gap: var(--space-2xs);
-  padding: var(--space-md);
-  border-radius: var(--radius-stock);
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  box-shadow: var(--edge-stock), var(--cast-stock);
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  box-shadow: var(--edge-hair);
 }
 .member-card .card-head {
   display: flex;

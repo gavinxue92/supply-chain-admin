@@ -185,26 +185,26 @@ onMounted(loadAll)
 <style scoped>
 .hot-keyword-alert { margin-bottom: var(--space-md); }
 
-/* each keyword is a ticket in the pad: an order column, a rule, the word */
+/* each keyword is one row of the register: an order column, a hairline, a field */
 .hot-keyword-list {
   display: grid;
   max-width: 760px;
-  border-top: var(--rule-hair) solid var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-hairline);
 }
 .hot-keyword-row {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   padding: var(--space-2xs) 0;
-  border-bottom: var(--rule-hair) solid var(--color-rule-soft);
+  border-bottom: var(--rule-hair) solid var(--color-hairline-soft);
   transition: background-color var(--dur-short) var(--ease-out);
 }
-.hot-keyword-row:focus-within { background: var(--color-paper-2); }
+.hot-keyword-row:focus-within { background: var(--color-surface-soft); }
 
 .hot-keyword-order {
   flex: none;
   width: 44px;
-  padding-left: var(--space-xs);
+  padding-left: var(--space-2xs);
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
   line-height: 1;
@@ -214,14 +214,13 @@ onMounted(loadAll)
 
 .hot-keyword-row :deep(.el-input__wrapper) {
   min-height: 36px;
-  padding: 0 var(--space-xs);
-  background: transparent;
-  box-shadow: inset 0 -1px 0 var(--color-field-edge);
+  background: var(--color-canvas);
+  box-shadow: var(--edge-field);
 }
 .hot-keyword-row :deep(.el-input__wrapper.is-focus) {
-  box-shadow: inset 0 -2px 0 var(--color-accent-deep);
+  box-shadow: inset 0 0 0 1px var(--color-coral), 0 0 0 3px color-mix(in oklab, var(--color-coral) 16%, transparent);
 }
-.hot-keyword-row :deep(.el-input__inner) { font-size: var(--text-md); }
+.hot-keyword-row :deep(.el-input__inner) { font-size: var(--text-sm); }
 
 .hot-keyword-actions {
   display: flex;

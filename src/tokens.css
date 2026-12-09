@@ -1,147 +1,194 @@
+/* ============================================================
+   Tokens — warm editorial (Claude design language)
+   Cream canvas · serif display · one coral · dark product panels
+   Depth comes from colour blocks, not shadows. Textures: none.
+   ============================================================ */
 :root {
   color-scheme: light;
 
-  /* ---- scale ---- */
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
-  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem;
-  --text-2xl: 1.728rem; --text-3xl: 2.074rem;
-  --text-display-s: 1.44rem; --text-display: 1.8rem; --text-hero: 2.2rem;
-  --text-display-xl: clamp(2.2rem, 3.2vw, 3.05rem);
-  --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1.0625rem;
+  /* ---- palette: surfaces ---- */
+  --color-canvas: #faf9f5;
+  --color-surface-soft: #f5f0e8;
+  --color-surface-card: #efe9de;
+  --color-surface-strong: #e8e0d2;
 
-  /* ---- motion: a sheet set down, a card lifted, a stamp pressed ---- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  /* ---- palette: type ---- */
+  --color-ink: #141413;
+  --color-body: #3d3d3a;
+  --color-body-strong: #252523;
+  --color-muted: #6c6a64;
+  --color-muted-soft: #8e8b82;
+
+  /* ---- palette: rules ---- */
+  --color-hairline: #e6dfd8;
+  --color-hairline-soft: #ebe6df;
+  --color-field-edge: #7d7566; /* 3.7:1 on the card band and 4.3:1 on the canvas, so a field edge never disappears */
+
+  /* ---- palette: the one coral, plus its press ---- */
+  --color-coral: #cc785c;
+  --color-coral-active: #a9583e;
+  --color-coral-key: #b45b40; /* button fill: white on it clears 4.5:1 */
+  --color-coral-wash: color-mix(in oklab, var(--color-coral) 12%, var(--color-canvas));
+  --color-coral-ink: #fffdfa; /* warm white, not pure */
+
+  /* ---- palette: secondary accents ---- */
+  --color-teal: #5db8a6;
+  --color-amber: #e8a55a;
+  --color-success: #4f9e64;
+  --color-warning: #a8791a;
+  --color-warning-ink: #8a5f10; /* the amber pill's text: 4.6:1 on its own wash */
+  --color-error: #b23f3f;
+
+  /* ---- palette: dark product chrome ---- */
+  --color-scrim: #141413;
+  --color-dark: #181715;
+  --color-dark-elevated: #252320;
+  --color-dark-soft: #1f1e1b;
+  --color-on-dark: #faf9f5;
+  --color-on-dark-soft: #a09d96;
+
+  /* ---- scale: space (4px base) ---- */
+  --space-3xs: 4px; --space-2xs: 8px; --space-xs: 12px; --space-sm: 16px; --space-md: 24px;
+  --space-lg: 32px; --space-xl: 48px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 128px;
+
+  /* ---- scale: type ---- */
+  --text-xs: 0.8125rem;      /* 13 · caption */
+  --text-sm: 0.875rem;       /* 14 · body, buttons, nav */
+  --text-md: 1rem;           /* 16 · running text */
+  --text-lg: 1.375rem;       /* 22 · title-lg */
+  --text-xl: 1.75rem;        /* 28 · display-sm */
+  --text-2xl: 2.25rem;       /* 36 · display-md */
+  --text-3xl: 3rem;          /* 48 · display-lg */
+  --text-hero: clamp(2.5rem, 4.2vw, 4rem); /* 64 · display-xl */
+  --text-display-xl: clamp(2.5rem, 4.2vw, 4rem);
+  --text-display-s: 1.75rem;
+  --text-section: 1.75rem;
+  --text-title: 1.125rem;
+  --text-lead: 1.0625rem;
+
+  --tracking-display: -0.02em;
+  --tracking-caption: 0.12em;
+  --display-weight: 400;
+  --weight-medium: 500;
+
+  /* ---- motion: colour and opacity settle, nothing bounces ---- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.22, 1.06, 0.36, 1);
-  --ease-press: cubic-bezier(0.34, 1.42, 0.64, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-mid: 320ms; --dur-long: 480ms; --dur-slow: 760ms;
+  --ease-spring: var(--ease-out);
+  --ease-press: var(--ease-out);
+  --dur-micro: 120ms; --dur-short: 180ms; --dur-mid: 260ms; --dur-long: 380ms; --dur-slow: 560ms;
 
-  --container: 1440px; --gutter: 24px; --gap-columns: 32px;
-  --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --container: 1280px; --gutter: 40px; --gap-columns: 24px;
+  --section-gap-s: 64px; --section-gap: 96px; --section-gap-l: 128px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
   --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* ---- Coral · daylight on a felt desk ---- */
-  --color-desk: oklch(93.2% 0.009 63);
-  --color-paper: oklch(98.8% 0.0045 80);       /* the cotton sheet */
-  --color-paper-2: oklch(96.2% 0.006 72);      /* a second grade of stock */
-  --color-paper-3: oklch(93.4% 0.008 66);      /* the well a card sits in */
-  --color-cotton: var(--color-paper);
-  --color-ink: oklch(21% 0.012 38);
-  --color-ink-2: oklch(29% 0.013 40);
-  --color-muted: oklch(44% 0.013 45);
-  --color-rule: oklch(86.5% 0.009 55);
-  --color-rule-soft: oklch(91.2% 0.007 55);
-  --color-field-edge: oklch(52% 0.013 45);
-  --color-accent: oklch(74% 0.125 30);         /* coral, the stock colour */
-  --color-accent-deep: oklch(47% 0.155 30);    /* coral ink, links and focus */
-  --color-accent-soft: oklch(94.5% 0.026 34);  /* a coral wash, never a fill */
-  --color-accent-2: oklch(54% 0.165 29);
-  --color-accent-ink: oklch(98.8% 0.0045 80);
-  --color-focus: oklch(50% 0.17 30);
-  --color-focus-on-dark: oklch(80% 0.12 32);
-  --color-error: oklch(43% 0.115 20);          /* dried-ink oxblood, never a second coral */
-  --color-success: oklch(44% 0.095 150);
-  --color-warning: oklch(49% 0.115 68);
-  --color-paid: oklch(47% 0.16 30);            /* the one settled state, pressed in */
-  --color-board: oklch(22% 0.011 40);          /* the one ink band */
-  --color-board-2: oklch(27% 0.012 40);
-  --color-board-type: oklch(96.5% 0.006 70);
-  --color-board-muted: oklch(74% 0.01 60);
+  /* ---- type faces ---- */
+  --font-display: "Source Serif 4", "Noto Serif SC", "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", "Sarasa Mono SC", ui-monospace, "SFMono-Regular", monospace;
 
-  /* ---- material: felt, cotton, letterpress ---- */
-  --shade: 32% 0.03 50; --lit: 100% 0.005 80; --deep: 7% 0.01 40;
-  --glint: oklch(var(--lit) / 0.9);
-  --cast-tint: oklch(var(--shade) / 0.3);
-  --edge-stock:
-    inset 0 1px 0 oklch(var(--lit) / 0.9),
-    inset 1px 0 0 oklch(var(--lit) / 0.7),
-    inset 0 -1px 0 oklch(var(--shade) / 0.07),
-    0 0 0 0.5px oklch(var(--shade) / 0.22),
-    0 1px 0 oklch(var(--shade) / 0.1);
-  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3);
-  --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.32);
-  --press-groove:
-    inset 1px 1.5px 2px oklch(var(--shade) / 0.16),
-    inset -1px -1px 0 oklch(var(--lit) / 0.9),
-    0 0 0 0.5px oklch(var(--shade) / 0.2);
-  --tex-cotton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23c)' opacity='0.10'/%3E%3Crect width='360' height='360' filter='url(%23f)' opacity='0.16'/%3E%3Cg stroke='%23806a58' stroke-opacity='0.10' stroke-width='0.6'%3E%3Cpath d='M24 88h26M120 44h18M210 140h30M300 66h22M60 250h24M240 300h28M330 210h18M150 320h26M86 178h20'/%3E%3C/g%3E%3C/svg%3E");
-  --tex-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)' opacity='0.14'/%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.10'/%3E%3C/svg%3E");
-  --tex-board: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23b)' opacity='0.07'/%3E%3C/svg%3E");
-  --grain: var(--tex-cotton);
-  --grain-size: 360px 360px;
+  /* ---- radii: hierarchical, 4 / 8 / 12 / 16 ---- */
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px;
+  --radius-card: 12px; --radius-input: 8px; --radius-stock: 12px; --radius-phone: 16px;
+  --radius-pill: 9999px;
 
-  --font-display: "General Sans", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-display);
-  --font-outlier: "Geist Mono", "Sarasa Mono SC", "PingFang SC", ui-monospace, monospace;
-  --radius-card: 8px; --radius-input: 6px; --radius-pill: 999px; --radius-stock: 8px; --radius-phone: 14px;
   --rule-hair: 1px; --rule-bar: 2px;
 
-  --shadow-card: var(--edge-stock), var(--cast-stock);
-  --shadow-lift: var(--edge-stock), var(--cast-stock-lift);
-  --shadow-tray: var(--press-groove);
-  --shadow-key: var(--edge-stock), var(--cast-stock);
-  --shadow-key-press: inset 0 1px 2px oklch(var(--shade) / 0.18), 0 0 0 0.5px oklch(var(--shade) / 0.2);
+  /* ---- depth: hairline first, shadow only for things that float ---- */
+  --shadow-pop: 0 12px 32px -18px rgb(20 20 19 / 0.28);
+  --shadow-window: 0 24px 48px -32px rgb(20 20 19 / 0.45);
+  --shadow-none: none;
+  --edge-hair: inset 0 0 0 1px var(--color-hairline);
+  --edge-field: inset 0 0 0 1px var(--color-field-edge);
+
+  /* ---- aliases kept for every screen already written against them ---- */
+  --color-desk: var(--color-canvas);
+  --color-paper: var(--color-canvas);
+  --color-paper-2: var(--color-surface-soft);
+  --color-paper-3: var(--color-surface-card);
+  --color-cotton: var(--color-canvas);
+  --color-ink-2: var(--color-body);
+  --color-rule: var(--color-hairline);
+  --color-rule-soft: var(--color-hairline-soft);
+  --color-accent: var(--color-coral);
+  --color-accent-deep: var(--color-coral-active);
+  --color-accent-soft: var(--color-coral-wash);
+  --color-accent-2: var(--color-coral-active);
+  --color-accent-ink: var(--color-coral-ink);
+  --color-focus: var(--color-coral-active); /* the ring has to clear 3:1 on both cream bands */
+  --color-focus-on-dark: var(--color-coral);
+  --color-paid: var(--color-success);
+
+  --color-board: var(--color-dark);
+  --color-board-2: var(--color-dark-elevated);
+  --color-board-type: var(--color-on-dark);
+  --color-board-muted: var(--color-on-dark-soft);
+
+  /* material hooks: flat now. Everything that used stock, cast and groove
+     resolves to a hairline, so old scoped rules stay correct. */
+  --shade: 32% 0.03 50; --lit: 100% 0 0; --deep: 7% 0.01 40;
+  --tex-cotton: none;
+  --tex-felt: none;
+  --tex-board: none;
+  --grain: none;
+  --grain-size: auto;
+  --glint: transparent;
+  --cast-tint: transparent;
+  --edge-stock: var(--edge-hair);
+  --cast-stock: none;
+  --cast-stock-lift: none;
+  --press-groove: var(--edge-hair);
+  --shadow-card: var(--edge-hair);
+  --shadow-lift: var(--edge-hair);
+  --shadow-tray: var(--edge-hair);
+  --shadow-key: var(--edge-hair);
+  --shadow-key-press: inset 0 1px 2px rgb(20 20 19 / 0.1);
   --shadow-stamp: none;
 
-  --band-bg: var(--color-board);
-  --band-ink: var(--color-board-type);
-  --band-mono: var(--color-board-muted);
-  --tracking-display: -0.028em; --display-weight: 600;
-  --control-height: 44px; --hit-target: 44px;
-  --board-w: 244px;
+  --band-bg: var(--color-dark);
+  --band-ink: var(--color-on-dark);
+  --band-mono: var(--color-on-dark-soft);
+
+  --control-height: 40px; --hit-target: 44px;
+  --board-w: 252px;
 }
 
 html.dark {
   color-scheme: dark;
-  /* ---- Coral · night on the same desk ---- */
-  --color-desk: oklch(14.5% 0.008 55);
-  --color-paper: oklch(24% 0.008 55);
-  --color-paper-2: oklch(28% 0.009 55);
-  --color-paper-3: oklch(32% 0.01 55);
-  --color-cotton: var(--color-paper);
-  --color-ink: oklch(94% 0.006 70);
-  --color-ink-2: oklch(85% 0.007 65);
-  --color-muted: oklch(76% 0.009 60);
-  --color-rule: oklch(37% 0.01 55);
-  --color-rule-soft: oklch(31% 0.009 55);
-  --color-field-edge: oklch(62% 0.011 55);
-  --color-accent: oklch(70% 0.13 32);
-  --color-accent-deep: oklch(76% 0.13 33);
-  --color-accent-soft: oklch(30% 0.05 32);
-  --color-accent-2: oklch(78% 0.12 33);
-  --color-accent-ink: oklch(16% 0.02 30);
-  --color-focus: oklch(76% 0.14 32);
-  --color-error: oklch(72% 0.125 20);
-  --color-success: oklch(74% 0.1 150);
-  --color-warning: oklch(78% 0.11 72);
-  --color-paid: oklch(74% 0.14 33);
-  --color-board: oklch(10% 0.006 55);
-  --color-board-2: oklch(18% 0.009 55);
-  --color-board-type: oklch(94% 0.006 70);
-  --color-board-muted: oklch(66% 0.01 60);
+  --color-canvas: #181715;
+  --color-surface-soft: #1f1e1b;
+  --color-surface-card: #252320;
+  --color-surface-strong: #2d2a26;
 
-  --glint: oklch(var(--lit) / 0.14);
-  --cast-tint: oklch(0% 0 0 / 0.36);
-  /* the same weaves, held back: grey noise laid over dark stock reads as a blotch,
-     so the night tiles carry roughly a third of the day's opacity */
-  --tex-cotton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23c)' opacity='0.035'/%3E%3Crect width='360' height='360' filter='url(%23f)' opacity='0.06'/%3E%3Cg stroke='%23806a58' stroke-opacity='0.07' stroke-width='0.6'%3E%3Cpath d='M24 88h26M120 44h18M210 140h30M300 66h22M60 250h24M240 300h28M330 210h18M150 320h26M86 178h20'/%3E%3C/g%3E%3C/svg%3E");
-  --tex-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)' opacity='0.045'/%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
-  --edge-stock:
-    inset 0 1px 0 oklch(var(--lit) / 0.08),
-    inset 1px 0 0 oklch(var(--lit) / 0.04),
-    0 0 0 0.5px oklch(var(--lit) / 0.1),
-    0 1px 0 oklch(0% 0 0 / 0.4);
-  --cast-stock: 6px 5px 12px -6px oklch(0% 0 0 / 0.5);
-  --cast-stock-lift: 12px 10px 20px -8px oklch(0% 0 0 / 0.5);
-  --press-groove:
-    inset 1px 1.5px 3px oklch(0% 0 0 / 0.45),
-    inset -1px -1px 0 oklch(var(--lit) / 0.05),
-    0 0 0 0.5px oklch(0% 0 0 / 0.4);
-  --band-bg: oklch(19% 0.009 55);
-  --band-ink: var(--color-ink);
-  --band-mono: oklch(72% 0.01 60);
-  --shadow-key-press: inset 0 1px 3px oklch(0% 0 0 / 0.5), 0 0 0 0.5px oklch(0% 0 0 / 0.5);
+  --color-ink: #faf9f5;
+  --color-body: #d8d4cc;
+  --color-body-strong: #eeeae2;
+  --color-muted: #a5a199;
+  --color-muted-soft: #8b877f;
+
+  --color-hairline: #35322c;
+  --color-hairline-soft: #2b2925;
+  --color-field-edge: #8b8378; /* tuned against the dark bands, not the cream one */
+
+  --color-coral: #d98a6d;
+  --color-coral-active: #e8a084;
+  --color-coral-key: #c97458;
+  --color-coral-wash: color-mix(in oklab, var(--color-coral) 16%, var(--color-canvas));
+  --color-coral-ink: #1a1614;
+
+  --color-success: #7bc48c;
+  --color-warning: #e0b556;
+  --color-warning-ink: #f0cd80;
+  --color-error: #e08c8c;
+
+  --color-dark: #121110;
+  --color-dark-elevated: #292622;
+  --color-dark-soft: #1c1a18;
+  --color-on-dark: #faf9f5;
+  --color-on-dark-soft: #9c988f;
+
+  --shadow-pop: 0 18px 40px -20px rgb(0 0 0 / 0.6);
+  --shadow-key-press: inset 0 1px 2px rgb(0 0 0 / 0.45);
 }

@@ -661,7 +661,9 @@ onMounted(() => {
             preview-teleported
             :alt="`${row.name || '产品'}主图`"
           />
-          <span v-else class="product-thumbnail-placeholder">无主图</span>
+          <span v-else class="product-thumbnail-placeholder" title="无主图">
+            <svg class="app-icon" aria-hidden="true"><use href="#i-image" /></svg>
+          </span>
         </template>
       </el-table-column>
       <el-table-column label="产品名称" min-width="176">
@@ -819,61 +821,48 @@ onMounted(() => {
 .product-filter-search { max-width: 320px; }
 .product-filter-select { width: 180px; }
 .product-filter-search :deep(.el-input__prefix) { color: var(--color-muted); }
-/* 搜索框只保留光标，内层不再画出独立方框 */
-.product-filter-search :deep(.el-input__wrapper),
-.product-filter-search :deep(.el-input__wrapper:hover),
-.product-filter-search :deep(.el-input__wrapper.is-focus) {
-  background: transparent;
-  box-shadow: none;
-}
-.product-filter-search :deep(.el-input__wrapper:focus-visible) { outline: none; }
-.product-filter-search :deep(.el-input__inner:focus-visible) { outline: none; }
+/* the search field is a field: same cream box and edge as every other control */
 
-/* thumbnails: a photo in a paper mount */
+/* thumbnails: a photo in a cream mount, one hairline, no cast */
 .product-thumbnail,
 .card-thumb {
-  border-radius: var(--radius-input);
-  box-shadow: 0 0 0 1px var(--color-rule), 0 6px 12px -10px var(--cast-tint);
-  transition: transform var(--dur-short) var(--ease-spring), box-shadow var(--dur-short) var(--ease-out);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
 }
 .product-thumbnail { width: 56px; height: 56px; cursor: zoom-in; }
-.product-thumbnail-placeholder { width: 56px; height: 36px; }
 .product-thumbnail:hover,
-.card-thumb:hover { transform: scale(1.06); box-shadow: 0 0 0 1px var(--color-rule), 0 12px 20px -12px var(--cast-tint); }
+.card-thumb:hover { transform: scale(1.04); box-shadow: inset 0 0 0 1px var(--color-field-edge); }
 .product-thumbnail-placeholder {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 40px;
-  border-radius: var(--radius-input);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 4px, color-mix(in oklab, var(--color-rule) 55%, transparent) 4px 5px),
-    var(--color-paper-2);
+  width: 48px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-soft);
+  box-shadow: inset 0 0 0 1px var(--color-hairline);
   color: var(--color-muted);
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
 }
+.product-thumbnail-placeholder .app-icon { width: 16px; height: 16px; }
 
 .product-contact-select { width: 100%; }
 .product-contact-actions { display: flex; gap: var(--space-xs); margin-top: var(--space-2xs); }
 .product-contact-error { color: var(--color-error); font-size: var(--text-xs); line-height: 1.4; }
 
-/* ---------- phone: each record is a label in a tray ---------- */
-.product-cards { display: grid; gap: var(--space-sm); }
+/* ---------- phone: each record is a cream slip ---------- */
+.product-cards { display: grid; gap: var(--space-xs); }
 
 .product-card {
   position: relative;
   display: grid;
-  gap: var(--space-sm);
-  padding: var(--space-md);
-  padding-left: var(--space-lg);
-  border-radius: var(--radius-stock);
-  background-color: var(--color-cotton);
-  background-image: var(--tex-cotton);
-  background-size: var(--grain-size);
-  box-shadow: var(--edge-stock), var(--cast-stock);
-  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  box-shadow: var(--edge-hair);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 .product-card:active { transform: scale(0.995); }
 
@@ -915,7 +904,7 @@ onMounted(() => {
   align-items: center;
   gap: var(--space-xs);
   padding-top: var(--space-xs);
-  border-top: var(--rule-hair) dashed var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 .card-label {
   flex: none;
@@ -929,7 +918,7 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: var(--space-2xs);
   padding-top: var(--space-xs);
-  border-top: var(--rule-hair) dashed var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 /* the create dialog head: a label with a seal */
@@ -940,10 +929,9 @@ onMounted(() => {
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-input);
-  background-color: var(--color-board);
-  color: var(--color-board-type);
-  box-shadow: var(--cast-stock);
+  border-radius: var(--radius-md);
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
 }
 .dialog-brand-icon svg {
   width: 20px;
